@@ -1,0 +1,159 @@
+.common-alert-viewport {
+  position: fixed;
+  z-index: 1200;
+  top: 20px;
+  top: max(20px, env(safe-area-inset-top, 0px));
+  left: 50%;
+  transform: translate(-50%, 0);
+  width: min(420px, calc(100% - 32px));
+  pointer-events: none;
+}
+
+.common-alert-viewport[data-leaving='true'] .common-alert {
+  pointer-events: none;
+}
+
+.common-alert {
+  --alert-background: #eef5fc;
+  --alert-border: #d0e1f2;
+  --alert-icon: #dceafa;
+  --alert-ink: #305984;
+
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid var(--alert-border);
+  border-radius: 9px;
+  background: var(--alert-background);
+  color-scheme: light;
+  color: var(--alert-ink);
+  text-align: left;
+  box-shadow: 0 8px 24px rgb(23 32 49 / 12%);
+  pointer-events: auto;
+}
+
+.common-alert[data-status='success'] {
+  --alert-background: #eef7ee;
+  --alert-border: #cfe5d4;
+  --alert-icon: #dcefe0;
+  --alert-ink: #2b6043;
+}
+
+.common-alert[data-status='warning'] {
+  --alert-background: #fff7e1;
+  --alert-border: #efdfa9;
+  --alert-icon: #f5e9c3;
+  --alert-ink: #78561d;
+}
+
+.common-alert[data-status='error'] {
+  --alert-background: #fcefed;
+  --alert-border: #eed4cf;
+  --alert-icon: #f7dedb;
+  --alert-ink: #903831;
+}
+
+.common-alert__icon {
+  display: grid;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--alert-icon);
+  color: var(--alert-ink);
+  font: 800 16px/1 system-ui, sans-serif;
+}
+
+.common-alert[data-status='warning'] .common-alert__icon-mark {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  box-sizing: border-box;
+  width: 17px;
+  height: 16px;
+  padding-top: 4px;
+  place-items: center;
+  color: var(--alert-ink);
+  font-size: 10px;
+}
+
+.common-alert[data-status='warning'] .common-alert__icon-mark::before,
+.common-alert[data-status='warning'] .common-alert__icon-mark::after {
+  position: absolute;
+  z-index: -1;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  content: '';
+}
+
+.common-alert[data-status='warning'] .common-alert__icon-mark::before {
+  inset: 0;
+  background: currentColor;
+}
+
+.common-alert[data-status='warning'] .common-alert__icon-mark::after {
+  inset: 3px 2.5px 1.5px;
+  background: var(--alert-icon);
+}
+
+.common-alert[data-status='success'] .common-alert__icon-mark {
+  box-sizing: border-box;
+  width: 7px;
+  height: 12px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  font-size: 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+
+.common-alert[data-status='error'] .common-alert__icon-mark {
+  font-size: 20px;
+}
+
+.common-alert__copy {
+  min-width: 0;
+}
+
+.common-alert__title {
+  margin: 0;
+  color: inherit;
+  font-size: 14px;
+  font-weight: 750;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.common-alert__message {
+  margin: 3px 0 0;
+  color: #50586a;
+  font-size: 13px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .common-alert-viewport[data-leaving='true'] {
+    opacity: 0;
+    transform: translate(-50%, -6px);
+    transition: opacity 150ms ease-in, transform 150ms ease-in;
+  }
+
+  .common-alert {
+    animation: common-alert-appear 180ms ease-out;
+  }
+}
+
+@keyframes common-alert-appear {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
