@@ -1,0 +1,135 @@
+.my-profile__stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.my-profile .my-profile__stat {
+  display: grid;
+  justify-items: start;
+  gap: 3px;
+  padding: 14px clamp(9px, 2vw, 17px);
+  color: var(--zari-muted);
+  font-size: 13px;
+  text-align: left;
+}
+
+.my-profile__stat:hover {
+  border-color: #b5bdd7;
+}
+
+.my-profile__stat strong {
+  color: var(--zari-ink);
+  font-size: clamp(18px, 2.5vw, 22px);
+  overflow-wrap: anywhere;
+}
+
+.my-profile__stat-action {
+  color: var(--zari-navy);
+  font-size: 12px;
+}
+
+.my-profile__detail {
+  padding: clamp(12px, 2.6vw, 22px);
+}
+
+.my-profile__identity {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+  padding-bottom: 10px;
+}
+
+.my-profile__name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.my-profile__name h2 {
+  font-size: 19px;
+  font-weight: 750;
+}
+
+.my-profile__name span {
+  padding: 3px 7px;
+  border-radius: 6px;
+  background: #edf0fa;
+  color: var(--zari-navy);
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.my-profile__identity p,
+.my-profile__fields dt,
+.my-profile__fields small {
+  color: var(--zari-muted);
+}
+
+.my-profile__identity p {
+  font-size: 13px;
+}
+
+.my-profile__fields {
+  margin: 0;
+  font-size: 14px;
+}
+
+.my-profile__fields > div {
+  display: grid;
+  grid-template-columns: minmax(72px, 140px) minmax(0, 1fr);
+  align-items: baseline;
+  gap: 7px 12px;
+  padding: 10px 0;
+  border-top: 1px solid var(--zari-line);
+}
+
+.my-profile__fields dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.my-profile__fields small {
+  font-size: 12px;
+}
+
+.my-profile__actions {
+  display: flex;
+}
+
+.my-profile__actions button,
+.my-profile__fields button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.my-profile__actions button {
+  color: var(--zari-muted);
+  font-size: 13px;
+}
+
+.my-profile__fields button {
+  color: var(--zari-navy);
+  font-weight: 750;
+}
+
+.my-profile__actions button:hover,
+.my-profile__fields button:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 580px) {
+  .my-profile__stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .my-profile__fields > div {
+    grid-template-columns: 72px minmax(0, 1fr);
+  }
+}

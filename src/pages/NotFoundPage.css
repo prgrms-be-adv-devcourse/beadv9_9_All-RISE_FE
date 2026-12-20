@@ -23,41 +23,13 @@
 }
 
 .not-found-page__header {
+  --zari-logo-width: 120px;
+
   display: grid;
   place-items: center;
   padding: clamp(1.75rem, 5vw, 2.5rem) 1rem;
   background: var(--not-found-navy);
   color: #fff;
-}
-
-.not-found-page__brand {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  font: 700 1.875rem/1 'Outfit', system-ui, sans-serif;
-}
-
-.not-found-page__brand-mark {
-  display: inline-flex;
-  gap: 0.2rem;
-}
-
-.not-found-page__brand-mark::before,
-.not-found-page__brand-mark::after {
-  content: '';
-  width: 0.72rem;
-  height: 0.98rem;
-  border-radius: 0.27rem 0.27rem 0.13rem 0.13rem;
-  background: linear-gradient(
-    to bottom,
-    currentColor 0 56%,
-    transparent 56% 66%,
-    currentColor 66%
-  );
-}
-
-.not-found-page__brand-mark::after {
-  color: var(--not-found-gold);
 }
 
 .not-found-page__main {

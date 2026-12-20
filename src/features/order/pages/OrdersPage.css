@@ -1,0 +1,250 @@
+.orders-list,
+.orders-detail__tickets ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.orders-list {
+  display: grid;
+  gap: 10px;
+}
+
+.orders-order__summary {
+  display: grid;
+  grid-template-areas: 'performance amount state action';
+  grid-template-columns: minmax(0, 1fr) minmax(102px, .38fr) minmax(112px, .44fr) auto;
+  align-items: center;
+  gap: 8px 16px;
+  width: 100%;
+  padding: 15px clamp(12px, 2vw, 20px);
+  border: 0;
+  border-radius: inherit;
+  background: #fff;
+  color: var(--zari-ink);
+  text-align: left;
+}
+
+.orders-order__summary:is(:hover, [aria-expanded='true']) {
+  background: #f8f9fc;
+}
+
+.orders-order__summary:focus-visible {
+  outline-offset: -3px;
+}
+
+.orders-order__performance,
+.orders-order__amount,
+.orders-order__state {
+  display: grid;
+  justify-items: start;
+  min-width: 0;
+  gap: 2px;
+  color: var(--zari-muted);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.orders-order__performance {
+  grid-area: performance;
+}
+
+.orders-order__performance > span:first-child {
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.orders-order__amount {
+  grid-area: amount;
+}
+
+.orders-order__state {
+  grid-area: state;
+  gap: 4px;
+}
+
+.orders-order__summary strong {
+  color: var(--zari-ink);
+  font-size: 15px;
+  font-weight: 750;
+}
+
+.orders-order__badge {
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: #edf0fa;
+  color: var(--zari-navy);
+  font-size: 12px;
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+.orders-order__badge[data-cancelled='true'] {
+  background: #eef0f4;
+  color: #525969;
+}
+
+.orders-order__action {
+  grid-area: action;
+  display: inline-flex;
+  align-items: center;
+  justify-self: end;
+  gap: 5px;
+  color: var(--zari-navy);
+  font-size: 13px;
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+.orders-order__summary[aria-expanded='true'] .orders-order__action svg {
+  transform: rotate(180deg);
+}
+
+.orders-detail {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(250px, .88fr);
+  align-items: start;
+  gap: 16px;
+  padding: clamp(12px, 2vw, 20px);
+  border-top: 1px solid var(--zari-line);
+  overflow-wrap: anywhere;
+}
+
+.orders-detail h2 {
+  margin-bottom: 8px;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.orders-detail h3 {
+  font-size: 14px;
+  font-weight: 750;
+}
+
+.orders-detail__tickets ul {
+  margin-top: 8px;
+  border: 1px solid var(--zari-line);
+  border-radius: 8px;
+}
+
+.orders-detail__tickets li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
+  padding: 10px 12px;
+  font-size: 14px;
+}
+
+.orders-detail__tickets li + li {
+  border-top: 1px solid var(--zari-line);
+}
+
+.orders-detail__tickets li p {
+  flex-basis: 100%;
+}
+
+.orders-detail__tickets li :is(p, span),
+.orders-detail__refund > p {
+  color: var(--zari-muted);
+  font-size: 13px;
+}
+
+.orders-detail__refund {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid var(--zari-line);
+  border-radius: 10px;
+  background: #f8f9fc;
+}
+
+.orders-detail__refund dl {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  font-size: 14px;
+}
+
+.orders-detail__refund dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.orders-detail__refund dt {
+  color: var(--zari-muted);
+}
+
+.orders-detail__refund dd {
+  margin: 0;
+  font-weight: 650;
+}
+
+.orders-detail__refund-total {
+  padding-top: 8px;
+  border-top: 1px solid var(--zari-line);
+}
+
+.orders-detail__refund .orders-detail__refund-total :is(dt, dd) {
+  color: var(--zari-navy);
+  font-weight: 800;
+}
+
+.orders-detail__refund .orders-detail__notice {
+  padding: 9px 10px;
+  border-radius: 7px;
+  background: #fff3d4;
+  color: #644809;
+  font-size: 13px;
+}
+
+.orders-detail__notice a {
+  display: inline-block;
+  margin-top: 4px;
+  color: var(--zari-navy);
+  font-weight: 750;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.orders-detail__cancel {
+  min-height: 42px;
+  padding: 6px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: #b42318;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 750;
+}
+
+.orders-detail__cancel:hover:enabled {
+  background: #941d16;
+}
+
+.orders-detail__cancel:disabled {
+  background: #e6e9f0;
+  color: #626a7e;
+  cursor: not-allowed;
+}
+
+@media (max-width: 680px) {
+  .orders-order__summary {
+    grid-template-areas:
+      'performance action'
+      'amount state';
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .orders-order__state {
+    justify-items: end;
+    text-align: right;
+  }
+
+  .orders-detail {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

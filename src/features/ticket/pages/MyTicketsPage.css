@@ -1,0 +1,151 @@
+.my-tickets__filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.my-tickets__filters button {
+  min-height: 40px;
+  padding: 6px 15px;
+  border: 1px solid var(--zari-line);
+  border-radius: 20px;
+  background: #fff;
+  color: var(--zari-ink);
+  font-size: 14px;
+}
+
+.my-tickets__filters button[aria-pressed='true'] {
+  border-color: var(--zari-ink);
+  background: var(--zari-ink);
+  color: #fff;
+  font-weight: 700;
+}
+
+.my-tickets__list {
+  display: grid;
+  gap: 14px;
+}
+
+.my-tickets__empty {
+  padding: 28px 16px;
+  color: var(--zari-muted);
+  text-align: center;
+}
+
+.my-ticket {
+  display: grid;
+  grid-template-columns: clamp(125px, 19vw, 150px) minmax(0, 1fr);
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--zari-line);
+  border-radius: 10px;
+  background: #fff;
+}
+
+.my-ticket__stub {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 16px;
+  background: var(--zari-navy);
+  color: #fff;
+  overflow-wrap: anywhere;
+}
+
+.my-ticket__stub[data-status='available'] {
+  background: #2b3a80;
+}
+
+.my-ticket__stub[data-status='exchanged'] {
+  background: #3d2f5c;
+}
+
+.my-ticket__stub span {
+  color: #ffffffcf;
+  font-size: 12px;
+}
+
+.my-ticket .my-ticket__stub h2 {
+  font-size: 17px;
+  font-weight: 750;
+  line-height: 1.34;
+}
+
+.my-ticket__details {
+  display: grid;
+  justify-items: start;
+  align-content: center;
+  gap: 5px;
+  min-width: 0;
+  min-height: 160px;
+  padding: 16px clamp(12px, 2.5vw, 20px);
+  border-inline-start: 2px dashed var(--zari-line);
+  color: var(--zari-muted);
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.my-ticket__badge {
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: #edf0fa;
+  color: var(--zari-navy);
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.my-ticket__badge:is([data-status='offered'], [data-status='listed']) {
+  background: #fff4db;
+  color: #825211;
+}
+
+.my-ticket__badge:is([data-status='exchanged'], [data-status='past']) {
+  background: #eef0f6;
+  color: #33437a;
+}
+
+.my-ticket__seat {
+  color: var(--zari-ink);
+  font-size: clamp(16px, 2vw, 18px);
+}
+
+.my-ticket__metadata,
+.my-tickets__note {
+  color: var(--zari-muted);
+  font-size: 13px;
+}
+
+.my-ticket .my-ticket__action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  margin-top: 4px;
+  padding: 5px 13px;
+  border-radius: 8px;
+  background: var(--zari-navy);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.my-ticket__action:hover {
+  background: #303d75;
+}
+
+@media (max-width: 530px) {
+  .my-ticket {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .my-ticket__stub {
+    gap: 4px;
+    padding: 11px 14px;
+  }
+
+  .my-ticket__details {
+    min-height: 0;
+    border-block-start: 2px dashed var(--zari-line);
+    border-inline-start: 0;
+  }
+}

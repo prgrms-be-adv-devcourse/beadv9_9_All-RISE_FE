@@ -1,12 +1,42 @@
 import { BrowserRouter, Route, Routes } from 'react-router'
-import App from './App.tsx'
-import NotFoundPage from './pages/NotFoundPage.tsx'
+import CartPage from '@/features/order/pages/CartPage'
+import OrdersPage from '@/features/order/pages/OrdersPage'
+import CheckoutPage from '@/features/payment/pages/CheckoutPage'
+import PaymentCompletePage from '@/features/payment/pages/PaymentCompletePage'
+import PaymentFailedPage from '@/features/payment/pages/PaymentFailedPage'
+import WalletPage from '@/features/payment/pages/WalletPage'
+import PerformanceDetailPage from '@/features/performance/pages/PerformanceDetailPage'
+import PerformanceHomePage from '@/features/performance/pages/PerformanceHomePage'
+import SeatSelectionPage from '@/features/performance/pages/SeatSelectionPage'
+import ExchangeBoardPage from '@/features/ticket/pages/ExchangeBoardPage'
+import ExchangeCompletePage from '@/features/ticket/pages/ExchangeCompletePage'
+import MyExchangePage from '@/features/ticket/pages/MyExchangePage'
+import MyTicketsPage from '@/features/ticket/pages/MyTicketsPage'
+import MyProfilePage from '@/features/user/pages/MyProfilePage'
+import App from './App'
+import NotFoundPage from './pages/NotFoundPage'
 
 export default function AppRouter() {
   return (
     <BrowserRouter>
       <Routes>
-        <Route path="/" element={<App />} />
+        <Route element={<App />}>
+          <Route index element={<PerformanceHomePage />} />
+          <Route path="performances/:performanceId" element={<PerformanceDetailPage />} />
+          <Route path="performances/:performanceId/seats" element={<SeatSelectionPage />} />
+          <Route path="cart" element={<CartPage />} />
+          <Route path="checkout" element={<CheckoutPage />} />
+          <Route path="checkout/complete" element={<PaymentCompletePage />} />
+          <Route path="checkout/failed" element={<PaymentFailedPage />} />
+          <Route path="exchange" element={<ExchangeBoardPage />} />
+          <Route path="exchange/complete/:receiptId" element={<ExchangeCompletePage />} />
+          <Route path="my/exchange" element={<MyExchangePage />} />
+          <Route path="my/tickets" element={<MyTicketsPage />} />
+          <Route path="my/orders" element={<OrdersPage />} />
+          <Route path="my/wallet" element={<WalletPage />} />
+          <Route path="my/profile" element={<MyProfilePage />} />
+          <Route path="my/withdraw" element={<MyProfilePage key="withdraw" view="withdraw" />} />
+        </Route>
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </BrowserRouter>

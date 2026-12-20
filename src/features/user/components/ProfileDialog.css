@@ -1,0 +1,102 @@
+.auth-dialog.profile-dialog {
+  width: min(500px, calc(100% - 24px));
+}
+
+.profile-dialog__description {
+  margin-bottom: 18px;
+}
+
+.profile-dialog .auth-form__field input[readonly] {
+  background: #f4f5f8;
+  color: var(--zari-muted);
+}
+
+.profile-dialog__phone {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+}
+
+.profile-dialog__secondary {
+  padding: 8px 12px;
+  border: 1px solid var(--zari-line);
+  border-radius: 9px;
+  background: #fff;
+  color: var(--zari-ink);
+  font-size: 14px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.profile-dialog__secondary:hover {
+  border-color: #b5bdd7;
+  background: #f4f6fc;
+}
+
+.profile-dialog__consent {
+  display: grid;
+  gap: 6px;
+  padding-top: 14px;
+  border-top: 1px solid var(--zari-line);
+  font-size: 14px;
+}
+
+.profile-dialog__consent label {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.profile-dialog__consent input {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin: 2px 0 0;
+  accent-color: var(--zari-navy);
+}
+
+.profile-dialog__requirements {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  margin: 0;
+  padding: 0;
+  color: var(--zari-muted);
+  font-size: 12px;
+  font-weight: 400;
+  list-style: none;
+}
+
+.profile-dialog :is(.profile-dialog__feedback, .profile-dialog__requirements li)[data-status='available'] {
+  color: #167348;
+}
+
+.profile-dialog :is(.profile-dialog__feedback, .profile-dialog__requirements li):is([data-status='invalid'], [data-status='unchecked']) {
+  color: #b42318;
+}
+
+.profile-dialog__feedback:empty {
+  display: none;
+}
+
+.profile-dialog__password-note {
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #fff7df;
+  color: #614707;
+  font-size: 13px;
+}
+
+.profile-dialog__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 2px;
+}
+
+.profile-dialog__actions button {
+  min-height: 44px;
+  padding-inline: 16px;
+  font-size: 14px;
+}

@@ -1,0 +1,485 @@
+.performance-catalog {
+  max-width: 1280px;
+  margin-inline: auto;
+  padding: clamp(18px, 3.6vh, 38px) clamp(15px, 3vw, 32px) 54px;
+}
+
+.performance-categories {
+  display: flex;
+  justify-content: safe center;
+  align-items: start;
+  gap: clamp(12px, 4vw, 61px);
+  overflow-x: auto;
+  padding: 5px 5px clamp(15px, 2.8vh, 28px);
+  border-bottom: 1px solid var(--zari-line);
+  scrollbar-width: thin;
+}
+
+.performance-categories__button {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+  min-width: 88px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--zari-ink);
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.performance-categories__tile {
+  display: grid;
+  place-items: center;
+  width: 84px;
+  height: 84px;
+  border: 2px solid transparent;
+  border-radius: 22px;
+  background: var(--category-tile, #f3f1fc);
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.performance-categories__button:hover .performance-categories__tile {
+  transform: translateY(-3px);
+}
+
+.performance-categories__button[aria-pressed='true'] {
+  color: var(--zari-navy);
+  font-weight: 850;
+}
+
+.performance-categories__button[aria-pressed='true'] .performance-categories__tile {
+  border-color: var(--zari-navy);
+  box-shadow: 0 4px 0 #1b255919;
+}
+
+.performance-categories__icon {
+  width: 86%;
+  height: 86%;
+  background: url('../assets/genre-icons.webp') var(--category-position, 0 0) / 300% 200% no-repeat;
+}
+
+.performance-categories__button[data-category='all'] .performance-categories__icon {
+  position: relative;
+  width: 46px;
+  height: 46px;
+  transform: rotate(-8deg);
+  background: none;
+}
+
+.performance-categories__button[data-category='all'] .performance-categories__icon::before {
+  position: absolute;
+  top: 1px;
+  left: 1px;
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  background: #7665c6;
+  box-shadow: 24px 0 #ffc933, 0 24px #ffc933, 24px 24px #354683;
+  content: '';
+}
+
+.performance-categories__button[data-category='concert'] {
+  --category-tile: #eef2fc;
+}
+
+.performance-categories__button[data-category='musical'] {
+  --category-tile: #f4edfc;
+  --category-position: 50% 0;
+}
+
+.performance-categories__button[data-category='play'] {
+  --category-tile: #fff6db;
+  --category-position: 100% 0;
+}
+
+.performance-categories__button[data-category='fan'] {
+  --category-tile: #fff0f5;
+  --category-position: 0 100%;
+}
+
+.performance-categories__button[data-category='classical'] {
+  --category-tile: #ecf5f4;
+  --category-position: 50% 100%;
+}
+
+.performance-search {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 18px;
+  margin: 23px 0 29px;
+}
+
+.performance-search__summary {
+  color: var(--zari-muted);
+  font-size: 14px;
+}
+
+.performance-search__summary strong {
+  color: var(--zari-navy);
+}
+
+.performance-search__box {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: min(325px, 100%);
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--zari-line);
+  border-radius: 9px;
+}
+
+.performance-search__box:focus-within {
+  outline: 2px solid #7769db;
+  outline-offset: 2px;
+}
+
+.performance-search__box input {
+  width: 100%;
+  min-width: 0;
+  min-height: 40px;
+  padding: 5px 0;
+  border: 0;
+  outline: 0;
+  background: #fff;
+  color: var(--zari-ink);
+  font-size: 16px;
+}
+
+.performance-search__box input:focus-visible {
+  outline: none;
+}
+
+.performance-search__icon {
+  position: relative;
+  flex: none;
+  width: 14px;
+  height: 14px;
+  border: 2px solid #71778a;
+  border-radius: 50%;
+}
+
+.performance-search__icon::after {
+  position: absolute;
+  right: -5px;
+  bottom: -3px;
+  width: 7px;
+  height: 2px;
+  transform: rotate(45deg);
+  background: #71778a;
+  content: '';
+}
+
+.performance-section {
+  margin-bottom: 34px;
+}
+
+.performance-section__header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 17px;
+}
+
+.performance-section__header h2,
+.performance-partners h2 {
+  color: var(--zari-ink);
+  font-size: clamp(20px, 2.2vw, 27px);
+  font-weight: 850;
+  letter-spacing: -.045em;
+}
+
+.performance-section__header span {
+  color: var(--zari-muted);
+  font-size: 14px;
+}
+
+.performance-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: start;
+  gap: 18px;
+}
+
+.performance-card {
+  min-width: 0;
+}
+
+.performance-card__link {
+  display: grid;
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--zari-line);
+  border-radius: 10px;
+  background: #fff;
+  color: inherit;
+  text-align: start;
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.performance-card__link:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px #1b255916;
+}
+
+.performance-card__poster {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  object-fit: contain;
+  background: #eeeef6;
+}
+
+.performance-card__details {
+  display: grid;
+  justify-items: start;
+  gap: 4px;
+  padding: 13px 15px 16px;
+  color: var(--zari-muted);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.performance-card__status {
+  padding: 2px 8px;
+  border-radius: 5px;
+  background: #edf0fc;
+  color: var(--zari-navy);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.performance-card__status[data-status='sold-out'] {
+  background: #eff0f4;
+  color: #51576a;
+}
+
+.performance-card__status[data-status='ongoing'] {
+  background: #fff2d8;
+  color: #975009;
+}
+
+.performance-card__title,
+.performance-card__price {
+  color: var(--zari-ink);
+  font-size: 15px;
+}
+
+.performance-card__price {
+  margin-top: 2px;
+  font-size: 14px;
+}
+
+.performance-section__empty {
+  padding: 24px 15px;
+  border: 1px dashed var(--zari-line);
+  border-radius: 10px;
+  background: #fafafd;
+  color: var(--zari-muted);
+  font-size: 14px;
+  text-align: center;
+}
+
+.performance-partners {
+  padding: clamp(17px, 3vw, 36px);
+  border: 1px solid #e9ecf6;
+  border-radius: 20px;
+  background: linear-gradient(115deg, #f0f3fb, #f8f7fd);
+}
+
+.performance-partners__list {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px;
+  margin: 17px 0 0;
+  padding: 6px 5px 10px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+  list-style: none;
+}
+
+.performance-partners__list li {
+  scroll-snap-align: start;
+}
+
+.performance-partners__list button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 13px;
+  width: 100%;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  color: #323951;
+  font-size: 14px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.performance-partners__list strong {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 6px;
+  width: 106px;
+  max-width: 100%;
+  aspect-ratio: 1;
+  padding: 6px;
+  border-radius: 50%;
+  background: #fff;
+  color: #2979cd;
+  box-shadow: 0 4px 16px #1924510a, 0 0 0 1px #18274b09;
+  font: 800 14px/1.1 Arial, sans-serif;
+  letter-spacing: -.045em;
+  transition: transform 180ms ease;
+}
+
+.performance-partners__list button:hover strong {
+  transform: translateY(-3px);
+}
+
+.performance-partners__list strong::before {
+  width: 27px;
+  height: 18px;
+  border-radius: 3px;
+  background: currentColor;
+  content: '';
+}
+
+.performance-partners__list [data-venue='blue-square'] strong::before {
+  background: linear-gradient(130deg, #28488c 43%, transparent 44% 53%, #5aaff5 54%);
+}
+
+.performance-partners__list [data-venue='dream'] strong {
+  color: #63348c;
+  font: italic 700 21px/1 Georgia, serif;
+}
+
+.performance-partners__list [data-venue='dream'] strong::before {
+  clip-path: polygon(50% 0, 62% 36%, 100% 50%, 62% 64%, 50% 100%, 38% 64%, 0 50%, 38% 36%);
+}
+
+.performance-partners__list [data-venue='daehakro'] strong {
+  color: #bd453f;
+  font-size: 17px;
+}
+
+.performance-partners__list [data-venue='daehakro'] strong::before {
+  border-radius: 45% 45% 0 0;
+  background: repeating-linear-gradient(90deg, currentColor 0 4px, transparent 4px 6px);
+}
+
+.performance-partners__list [data-venue='arts'] strong {
+  color: #245946;
+  font: 20px/1 Georgia, serif;
+}
+
+.performance-partners__list [data-venue='arts'] strong::before {
+  transform: rotate(-14deg);
+  border-radius: 100% 0 100% 0;
+}
+
+.performance-partners__list [data-venue='olympic'] strong {
+  color: #18326a;
+  font-style: italic;
+}
+
+.performance-partners__list [data-venue='olympic'] strong::before {
+  height: 14px;
+  transform: rotate(-16deg);
+  border: 4px double currentColor;
+  border-radius: 50%;
+  background: none;
+}
+
+@media (max-width: 760px) {
+  .performance-catalog {
+    padding-bottom: 34px;
+  }
+
+  .performance-categories {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    justify-items: center;
+    gap: 12px 10px;
+    overflow: visible;
+  }
+
+  .performance-categories__button {
+    width: 100%;
+    min-width: 0;
+    gap: 6px;
+    font-size: 13px;
+  }
+
+  .performance-categories__tile {
+    width: 56px;
+    height: 56px;
+    border-radius: 15px;
+  }
+
+  .performance-categories__button[data-category='all'] .performance-categories__icon {
+    transform: rotate(-8deg) scale(.72);
+  }
+
+  .performance-search {
+    flex-wrap: wrap;
+    margin: 18px 0 23px;
+  }
+
+  .performance-search__box {
+    width: 100%;
+  }
+
+  .performance-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 13px;
+  }
+
+  .performance-card {
+    display: grid;
+  }
+
+  .performance-card__link {
+    grid-template-rows: auto 1fr;
+  }
+
+  .performance-card__details {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 9px 10px 11px;
+  }
+
+  .performance-card__price {
+    margin-top: auto;
+    padding-top: 2px;
+  }
+
+  .performance-partners__list {
+    grid-template-columns: repeat(5, 108px);
+  }
+
+  .performance-partners__list strong {
+    width: 88px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .performance-card__link,
+  .performance-categories__tile,
+  .performance-partners__list strong {
+    transition: none;
+  }
+}

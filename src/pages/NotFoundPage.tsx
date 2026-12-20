@@ -1,14 +1,12 @@
 import { Link } from 'react-router'
+import ZariBrand from '@/components/layout/ZariBrand'
 import './NotFoundPage.css'
 
 export default function NotFoundPage() {
   return (
     <div className="not-found-page" lang="ko">
       <header className="not-found-page__header">
-        <div className="not-found-page__brand">
-          <span className="not-found-page__brand-mark" aria-hidden="true" />
-          zari
-        </div>
+        <ZariBrand />
       </header>
 
       <main className="not-found-page__main">

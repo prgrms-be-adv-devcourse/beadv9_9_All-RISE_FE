@@ -1,0 +1,647 @@
+.exchange-page {
+  --exchange-background: #f4f5f8;
+  --exchange-tint: #edf0fa;
+  --exchange-warning: #825211;
+  --exchange-danger: #9b2922;
+
+  background: var(--exchange-background);
+}
+
+.exchange-page__inner {
+  display: grid;
+  gap: 16px;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding: clamp(24px, 4vw, 46px) clamp(14px, 3vw, 34px) clamp(42px, 6vw, 70px);
+}
+
+.exchange-heading {
+  display: grid;
+  gap: 5px;
+}
+
+.exchange-heading h1,
+.exchange-complete h1,
+.exchange-empty h1 {
+  font-size: clamp(22px, 3.4vw, 26px);
+  font-weight: 800;
+}
+
+.exchange-heading p {
+  color: var(--zari-muted);
+  font-size: 14px;
+}
+
+.exchange-heading--with-link {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 5px 12px;
+}
+
+.exchange-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(275px, 340px);
+  align-items: start;
+  gap: 20px;
+}
+
+.exchange-column {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+
+.exchange-panel {
+  min-width: 0;
+  padding: clamp(14px, 2.3vw, 21px);
+  border: 1px solid var(--zari-line);
+  border-radius: 10px;
+  background: #fff;
+}
+
+.exchange-panel h2 {
+  font-size: 17px;
+  font-weight: 750;
+}
+
+.exchange-panel h3 {
+  font-size: 15px;
+  font-weight: 750;
+}
+
+.exchange-help {
+  color: var(--zari-muted);
+  font-size: 13px;
+}
+
+.exchange-badge {
+  width: fit-content;
+  padding: 3px 7px;
+  border-radius: 5px;
+  background: var(--exchange-tint);
+  color: var(--zari-navy);
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.exchange-badge[data-tone='warning'],
+.exchange-notice[data-tone='warning'],
+.exchange-agreement--highlight {
+  background: #fff3da;
+  color: var(--exchange-warning);
+}
+
+.exchange-badge[data-tone='danger'],
+.exchange-notice[data-tone='danger'] {
+  background: #ffefed;
+  color: var(--exchange-danger);
+}
+
+.exchange-badge[data-tone='muted'] {
+  background: #eef0f5;
+  color: var(--zari-muted);
+}
+
+.exchange-notice {
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: var(--exchange-tint);
+  color: var(--zari-navy);
+  font-size: 14px;
+}
+
+.exchange-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 9px 13px;
+  padding-block: 12px;
+}
+
+.exchange-toolbar .exchange-field {
+  flex: 1 1 290px;
+  max-width: 405px;
+}
+
+.exchange-toolbar .exchange-field > span,
+.exchange-proposal__tickets legend {
+  color: var(--zari-muted);
+  font-size: 13px;
+}
+
+.exchange-toolbar__filter {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 42px;
+  font-size: 14px;
+}
+
+.exchange-toolbar__summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 9px;
+  min-height: 42px;
+  margin-left: auto;
+}
+
+.exchange-field {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.exchange-field :is(select, textarea) {
+  width: 100%;
+  min-width: 0;
+  padding: 8px 10px;
+  border: 1px solid var(--zari-line);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--zari-ink);
+  font: inherit;
+  font-weight: 400;
+}
+
+.exchange-field select {
+  min-height: 42px;
+}
+
+.exchange-field textarea {
+  resize: vertical;
+}
+
+.exchange-field :is(select, textarea):disabled {
+  background: var(--exchange-background);
+  color: var(--zari-muted);
+}
+
+.exchange-page :is(input[type='checkbox'], input[type='radio']) {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--zari-navy);
+}
+
+.exchange-page .exchange-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 6px 12px;
+  border: 1px solid var(--zari-line);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--zari-ink);
+  font-size: 14px;
+  font-weight: 650;
+  text-align: center;
+}
+
+.exchange-page .exchange-button:not(:disabled):hover {
+  border-color: #b8c0d7;
+  background: #f4f6fc;
+}
+
+.exchange-page .exchange-button--primary {
+  border-color: var(--zari-navy);
+  background: var(--zari-navy);
+  color: #fff;
+}
+
+.exchange-page :is(.exchange-listing, .my-exchange-post__proposals) .exchange-button--primary {
+  padding-inline: 14px;
+  border-radius: 10px;
+  font-weight: 750;
+}
+
+.exchange-page .my-exchange-post__proposals .exchange-button--primary {
+  min-height: 42px;
+  padding-inline: 18px;
+}
+
+.exchange-page .exchange-button--primary:not(:disabled):hover {
+  border-color: #303d75;
+  background: #303d75;
+}
+
+.exchange-page .exchange-button--small {
+  min-height: 34px;
+  padding: 4px 9px;
+  font-size: 13px;
+}
+
+.exchange-page .exchange-button:disabled {
+  opacity: .48;
+  cursor: default;
+}
+
+.exchange-page .exchange-text-link {
+  color: var(--zari-navy);
+  font-size: 13px;
+  font-weight: 700;
+  text-underline-offset: 3px;
+}
+
+.exchange-page .exchange-text-link:hover {
+  text-decoration: underline;
+}
+
+.exchange-listings {
+  padding-block: 4px;
+}
+
+.exchange-listings ul,
+.my-exchange-post__proposals,
+.my-exchange-sent ul {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.exchange-listing {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px 15px;
+  padding-block: 14px;
+}
+
+.exchange-listing + .exchange-listing {
+  border-top: 1px solid var(--zari-line);
+}
+
+.exchange-seat {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+}
+
+.exchange-listing__memo {
+  margin-block: 3px;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+}
+
+.exchange-empty-list {
+  padding: 14px 0;
+}
+
+.exchange-listing-form,
+.exchange-listing-form form,
+.my-exchange-post,
+.my-exchange-sent,
+.my-exchange-history {
+  display: grid;
+  gap: 11px;
+}
+
+.exchange-listing-form .exchange-button {
+  min-height: 45px;
+}
+
+.exchange-rule-panel,
+.exchange-rules {
+  display: grid;
+  gap: 6px;
+  color: var(--zari-navy);
+}
+
+.exchange-rule-panel {
+  padding: 16px;
+  border-radius: 10px;
+  background: var(--exchange-tint);
+}
+
+.exchange-rule-panel h2 {
+  font-size: 15px;
+  font-weight: 750;
+}
+
+.exchange-rules {
+  margin: 0;
+  padding-inline-start: 17px;
+  font-size: 13px;
+}
+
+.exchange-inset {
+  display: grid;
+  gap: 3px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--exchange-background);
+  overflow-wrap: anywhere;
+}
+
+.exchange-inset p {
+  overflow-wrap: anywhere;
+  font-size: 14px;
+}
+
+.exchange-inset .exchange-help {
+  font-size: 13px;
+}
+
+body:has(.exchange-proposal[open]) {
+  overflow: hidden;
+}
+
+.exchange-proposal {
+  box-sizing: border-box;
+  width: min(520px, calc(100% - 26px));
+  max-height: calc(100dvh - 26px);
+  padding: clamp(14px, 4vw, 23px);
+  overflow: auto;
+  border: 1px solid var(--zari-line);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--zari-ink);
+  box-shadow: 0 16px 42px #171d4240;
+}
+
+.exchange-proposal::backdrop {
+  background: #171d426b;
+}
+
+.exchange-proposal form,
+.exchange-proposal__target,
+.exchange-proposal__tickets {
+  display: grid;
+  gap: 10px;
+}
+
+.exchange-proposal form {
+  gap: 13px;
+}
+
+.exchange-proposal__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.exchange-proposal__header h2 {
+  font-size: 20px;
+  font-weight: 750;
+}
+
+.exchange-proposal__header button {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--zari-muted);
+  font-size: 24px;
+  line-height: 1;
+}
+
+.exchange-proposal__tickets {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.exchange-proposal__tickets legend {
+  padding: 0;
+  margin-bottom: 5px;
+}
+
+.exchange-proposal__ticket {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 1px solid var(--zari-line);
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.exchange-proposal__ticket[data-selected] {
+  border-color: var(--zari-navy);
+  background: var(--exchange-tint);
+}
+
+.exchange-proposal__ticket:has(input:disabled) {
+  background: var(--exchange-background);
+  color: var(--zari-muted);
+}
+
+.exchange-proposal__ticket small,
+.my-exchange-history small {
+  display: block;
+  color: var(--zari-muted);
+  overflow-wrap: anywhere;
+}
+
+.exchange-proposal .exchange-rules {
+  padding: 9px 12px 9px 26px;
+  border-radius: 8px;
+  background: var(--exchange-tint);
+}
+
+.exchange-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+}
+
+.exchange-agreement {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.exchange-agreement__notice {
+  color: var(--exchange-danger);
+  font-size: 13px;
+}
+
+.exchange-agreement input {
+  margin-top: 2px;
+}
+
+.exchange-agreement--highlight {
+  padding: 10px 12px;
+  border-radius: 8px;
+}
+
+.exchange-proposal .exchange-actions > *,
+.exchange-complete .exchange-actions > * {
+  flex: 1 1 100px;
+}
+
+.my-exchange-post__heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+}
+
+.my-exchange-post__heading button {
+  margin-left: auto;
+}
+
+.my-exchange-post__proposals,
+.my-exchange-sent ul {
+  gap: 8px;
+}
+
+.my-exchange-post__proposals li,
+.my-exchange-sent li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  padding: 10px;
+  border: 1px solid var(--zari-line);
+  border-radius: 8px;
+}
+
+.my-exchange-sent li strong {
+  font-size: 14px;
+}
+
+.my-exchange-sent li .exchange-help {
+  font-size: 12px;
+}
+
+.my-exchange-history table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  text-align: left;
+}
+
+.my-exchange-history :is(th, td) {
+  padding: 6px 4px;
+  overflow-wrap: anywhere;
+  vertical-align: top;
+}
+
+.my-exchange-history th {
+  color: var(--zari-muted);
+  font-weight: 600;
+}
+
+.my-exchange-history td {
+  border-top: 1px solid var(--zari-line);
+}
+
+.my-exchange-history :is(th, td):last-child {
+  text-align: right;
+}
+
+.exchange-empty {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  padding: 34px 14px;
+  text-align: center;
+}
+
+.exchange-page--complete .exchange-page__inner {
+  max-width: 740px;
+}
+
+.exchange-complete {
+  display: grid;
+  gap: 16px;
+  padding: clamp(17px, 4vw, 33px);
+}
+
+.exchange-complete__header {
+  display: grid;
+  justify-items: center;
+  gap: 7px;
+  text-align: center;
+}
+
+.exchange-complete__check {
+  display: grid;
+  width: 56px;
+  height: 56px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--exchange-tint);
+  color: var(--zari-navy);
+}
+
+.exchange-complete__tickets {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: stretch;
+  gap: 9px;
+}
+
+.exchange-complete__old-ticket {
+  color: var(--zari-muted);
+}
+
+.exchange-complete__new-ticket {
+  border: 2px solid var(--zari-navy);
+  background: var(--exchange-tint);
+  color: var(--zari-navy);
+}
+
+.exchange-complete__tickets span {
+  font-size: 13px;
+}
+
+.exchange-complete__arrow {
+  align-self: center;
+  color: var(--zari-navy);
+  font-weight: 750;
+}
+
+@media (max-width: 1060px) {
+  .my-profile__content > .exchange-columns {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+}
+
+@media (max-width: 900px) {
+  .exchange-columns {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+}
+
+@media (max-width: 520px) {
+  .exchange-toolbar__summary {
+    width: 100%;
+    min-height: 0;
+    margin-left: 0;
+  }
+
+  .exchange-listing {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .exchange-listing > :last-child {
+    justify-self: start;
+  }
+
+  .exchange-complete__tickets {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .exchange-complete__arrow {
+    justify-self: center;
+    transform: rotate(90deg);
+  }
+}
