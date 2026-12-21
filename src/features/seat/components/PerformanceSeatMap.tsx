@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import type { CSSProperties } from 'react'
 import { formatCartPrice } from '@/features/order/hooks/useCartPreview'
-import type { PerformanceDetailInfo } from '../data/performanceDetails'
+import type { PerformanceDetailInfo } from '@/features/performance/data/performanceDetails'
 import type { PerformanceSeat, PerformanceSeatSection } from '../data/performanceSeats'
 
 type PerformanceSeatMapProps = {

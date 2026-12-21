@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import winterLivePoster from '@/features/performance/assets/winter-live.svg'
 import tinyUniversePoster from '@/features/performance/assets/tiny-universe.svg'
-import { getPerformanceSeatId } from '@/features/performance/data/performanceSeats'
+import { getPerformanceSeatId } from '@/features/seat/data/performanceSeats'
 
 type CartSeat = {
   id: string

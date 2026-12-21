@@ -1,4 +1,4 @@
-import type { PerformanceDetailInfo, PerformanceSession } from './performanceDetails'
+import type { PerformanceDetailInfo, PerformanceSession } from '@/features/performance/data/performanceDetails'
 
 type SeatGrade = PerformanceDetailInfo['grades'][number]
 
