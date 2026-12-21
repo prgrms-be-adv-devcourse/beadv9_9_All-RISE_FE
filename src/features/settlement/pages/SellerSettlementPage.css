@@ -1,0 +1,65 @@
+.seller-statement {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(14px, 2.5vw, 24px);
+  padding: clamp(14px, 2.5vw, 22px);
+}
+
+.seller-statement__amounts {
+  display: grid;
+  gap: 7px;
+  margin: 10px 0 0;
+  font-size: 14px;
+}
+
+.seller-statement__amounts > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.seller-statement__amounts dt {
+  color: var(--zari-muted);
+}
+
+.seller-statement__amounts dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.seller-statement__total {
+  padding-top: 8px;
+  border-top: 1px solid var(--zari-line);
+}
+
+.seller-statement__total dd {
+  font-weight: 750;
+}
+
+.seller-statement__account {
+  display: grid;
+  gap: 5px;
+  padding: 14px 16px;
+  border-radius: 8px;
+  background: #f4f5f8;
+  font-size: 14px;
+}
+
+.seller-statement__account h3 {
+  font-size: 15px;
+  font-weight: 750;
+}
+
+.seller-statement__account p:last-child {
+  color: var(--zari-muted);
+  font-size: 12px;
+}
+
+@media (max-width: 680px) {
+  .seller-statement {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

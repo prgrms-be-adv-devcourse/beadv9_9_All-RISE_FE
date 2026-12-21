@@ -1,11 +1,15 @@
+import { Link, useLocation } from 'react-router'
 import ZariBrand from './ZariBrand'
 
-export default function SiteFooter() {
+export default function SiteFooter({ seller = false }: { seller?: boolean }) {
+  const { search } = useLocation()
+  const homeTo = { pathname: '/', search: seller ? search : '' }
+
   return (
-    <footer className="site-footer">
+    <footer className={seller ? 'site-footer site-footer--seller' : 'site-footer'}>
       <div className="site-footer__notice">
         <div className="site-footer__notice-inner">
-          <strong>포트폴리오 안내</strong>
+          <strong>{seller ? '포트폴리오용 프로젝트' : '포트폴리오 안내'}</strong>
           <p>
             실제 예매·결제·송금은 이루어지지 않습니다. 공연·판매자·회원 정보는 예시이며,
             결제는 토스페이먼츠 테스트 환경에서만 진행됩니다.
@@ -14,13 +18,23 @@ export default function SiteFooter() {
       </div>
       <div className="site-footer__inner">
         <div className="site-footer__top">
-          <ZariBrand />
-          <ul className="site-footer__links" aria-label="사이트 안내">
-            <li>이용약관</li>
+          <ZariBrand to={homeTo} />
+          <ul className="site-footer__links" aria-label={seller ? '판매자 안내' : '사이트 안내'}>
+            <li>{seller ? '판매자 이용약관' : '이용약관'}</li>
             <li><strong>개인정보처리방침</strong></li>
-            <li>고객센터</li>
-            <li>공지사항</li>
-            <li>판매자 등록 신청</li>
+            {seller ? (
+              <>
+                <li><Link to={{ pathname: '/seller/settlements', search }}>정산 안내</Link></li>
+                <li>판매자 고객센터</li>
+                <li><Link to={homeTo}>구매 화면으로</Link></li>
+              </>
+            ) : (
+              <>
+                <li>고객센터</li>
+                <li>공지사항</li>
+                <li>판매자 등록 신청</li>
+              </>
+            )}
           </ul>
         </div>
         <p>

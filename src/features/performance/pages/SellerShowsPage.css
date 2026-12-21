@@ -1,0 +1,41 @@
+.seller-sessions {
+  display: grid;
+  gap: 12px;
+  padding: clamp(14px, 2.5vw, 22px);
+}
+
+.seller-sessions ul {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.seller-sessions li {
+  display: grid;
+  grid-template-columns: 1fr auto minmax(0, 1fr);
+  align-items: baseline;
+  gap: 6px 14px;
+  padding: 10px 14px;
+  border: 1px solid var(--zari-line);
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.seller-sessions__booking {
+  color: var(--zari-muted);
+  font-size: 12px;
+  text-align: right;
+}
+
+@media (max-width: 620px) {
+  .seller-sessions li {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .seller-sessions__booking {
+    grid-column: 1 / -1;
+    text-align: left;
+  }
+}

@@ -1,7 +1,6 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import { Link, NavLink, useLocation, useMatch } from 'react-router'
 import type { To } from 'react-router'
-import { useToast } from '@/components/common/useToast'
 import type { AuthMode } from '@/features/user/components/AuthDialog'
 import ZariBrand from './ZariBrand'
 
@@ -15,31 +14,28 @@ export type HeaderAccount = {
 type SiteHeaderProps = {
   account: HeaderAccount | null
   onOpenAuth: (mode: AuthMode) => void
-  onOpenSellerRegistration?: () => void
   onLogout: () => void
 }
 
 type AccountMenuProps = {
   account: HeaderAccount
-  onSelect: (label: string) => void
   myProfileTo: To
   myTicketsTo: To
   myOrdersTo: To
   myExchangeTo: To
   walletTo: To
-  onOpenSellerRegistration?: () => void
+  sellerTo: To
   onLogout: () => void
 }
 
 function AccountMenu({
   account,
-  onSelect,
   myProfileTo,
   myTicketsTo,
   myOrdersTo,
   myExchangeTo,
   walletTo,
-  onOpenSellerRegistration,
+  sellerTo,
   onLogout,
 }: AccountMenuProps) {
   const [open, setOpen] = useState(false)
@@ -55,7 +51,7 @@ function AccountMenu({
     { label: '예치금', detail: walletBalance === undefined ? undefined : `${walletBalance.toLocaleString('ko-KR')}원`, to: walletTo },
     {
       label: isSeller ? '판매자 센터' : '판매자 등록 신청',
-      openDialog: isSeller ? undefined : onOpenSellerRegistration,
+      to: sellerTo,
     },
   ]
 
@@ -107,33 +103,14 @@ function AccountMenu({
         </svg>
       </button>
       <ul className="site-header__account-list" id={menuId} hidden={!open}>
-        {items.map(({ label, detail, openDialog, to }) => {
-          const content = <>
-            {label}
-            {detail !== undefined && <span className="site-header__account-detail">{detail}</span>}
-          </>
-
-          return (
-            <li key={label}>
-              {to ? (
-                <Link className="site-header__account-item" to={to} onClick={closeAndFocusTrigger}>{content}</Link>
-              ) : (
-                <button
-                  className="site-header__account-item"
-                  type="button"
-                  aria-haspopup={openDialog ? 'dialog' : undefined}
-                  onClick={() => {
-                    closeAndFocusTrigger()
-                    if (openDialog) openDialog()
-                    else onSelect(label)
-                  }}
-                >
-                  {content}
-                </button>
-              )}
-            </li>
-          )
-        })}
+        {items.map(({ label, detail, to }) => (
+          <li key={label}>
+            <Link className="site-header__account-item" to={to} onClick={closeAndFocusTrigger}>
+              {label}
+              {detail !== undefined && <span className="site-header__account-detail">{detail}</span>}
+            </Link>
+          </li>
+        ))}
         <li className="site-header__account-separator">
           <button
             className="site-header__account-item site-header__account-item--logout"
@@ -148,8 +125,7 @@ function AccountMenu({
   )
 }
 
-export default function SiteHeader({ account, onOpenAuth, onOpenSellerRegistration, onLogout }: SiteHeaderProps) {
-  const { showAlert } = useToast()
+export default function SiteHeader({ account, onOpenAuth, onLogout }: SiteHeaderProps) {
   const cartSeatCount = account?.cartSeatCount ?? 0
   const { pathname, search } = useLocation()
   const performanceMatch = useMatch('/performances/:performanceId/*')
@@ -157,10 +133,6 @@ export default function SiteHeader({ account, onOpenAuth, onOpenSellerRegistrati
   const homeTo = { pathname: '/', search: account ? search : '' }
   const preview = account ? new URLSearchParams(search).get('preview') : null
   const previewSearch = preview ? new URLSearchParams({ preview }).toString() : ''
-
-  function showFeatureNotice(label: string) {
-    void showAlert({ title: `${label} 화면을 준비 중이에요.` })
-  }
 
   return (
     <header className={account ? 'site-header site-header--signed-in' : 'site-header'}>
@@ -188,13 +160,12 @@ export default function SiteHeader({ account, onOpenAuth, onOpenSellerRegistrati
               </NavLink>
               <AccountMenu
                 account={account}
-                onSelect={showFeatureNotice}
                 myProfileTo={{ pathname: '/my/profile', search: previewSearch }}
                 myTicketsTo={{ pathname: '/my/tickets', search: previewSearch }}
                 myOrdersTo={{ pathname: '/my/orders', search: previewSearch }}
                 myExchangeTo={{ pathname: '/my/exchange', search: previewSearch }}
                 walletTo={{ pathname: '/my/wallet', search: previewSearch }}
-                onOpenSellerRegistration={onOpenSellerRegistration}
+                sellerTo={{ pathname: account.isSeller ? '/seller' : '/my/seller-application', search }}
                 onLogout={onLogout}
               />
             </>

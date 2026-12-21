@@ -1,0 +1,116 @@
+.progress-steps {
+  --step-icon-size: 34px;
+
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  margin: 0;
+  padding: 16px clamp(8px, 2vw, 24px);
+  list-style: none;
+}
+
+.progress-steps > li {
+  --step-label: #515a6e;
+  --step-icon-background: #e9ecf2;
+  --step-icon-color: #555e70;
+
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  justify-items: center;
+  gap: 7px;
+  padding-inline: 4px;
+  color: var(--step-label);
+  text-align: center;
+}
+
+.progress-steps > li:not(:last-child)::after {
+  position: absolute;
+  inset-block-start: calc(var(--step-icon-size) / 2 - 1px);
+  inset-inline-start: calc(50% + var(--step-icon-size) / 2 + 6px);
+  width: calc(100% - var(--step-icon-size) - 12px);
+  height: 2px;
+  border-radius: 2px;
+  background: #dce1eb;
+  content: '';
+}
+
+.progress-steps > li[data-state='completed']::after {
+  background: #7db092;
+}
+
+.progress-steps [data-state='active'] {
+  --step-label: var(--zari-navy);
+  --step-icon-background: var(--zari-navy);
+  --step-icon-color: #fff;
+}
+
+.progress-steps :is([data-state='completed'], [data-state='approved']) {
+  --step-label: #285a3c;
+  --step-icon-background: #d7ece0;
+  --step-icon-color: #236241;
+}
+
+.progress-steps [data-state='approved'] {
+  --step-icon-background: #286343;
+  --step-icon-color: #fff;
+}
+
+.progress-steps [data-state='rejected'] {
+  --step-label: #8a2118;
+  --step-icon-background: #a72218;
+  --step-icon-color: #fff;
+}
+
+.progress-steps__icon {
+  position: relative;
+  display: grid;
+  width: var(--step-icon-size);
+  height: var(--step-icon-size);
+  place-items: center;
+  border-radius: 50%;
+  background: var(--step-icon-background);
+  color: var(--step-icon-color);
+  font-size: 13px;
+  font-weight: 750;
+}
+
+.progress-steps :is([data-state='completed'], [data-state='approved']) .progress-steps__icon::before {
+  width: 7px;
+  height: 12px;
+  border: solid currentColor;
+  border-width: 0 2.5px 2.5px 0;
+  content: '';
+  transform: translateY(-1px) rotate(45deg);
+}
+
+.progress-steps [data-state='rejected'] .progress-steps__icon::before,
+.progress-steps [data-state='rejected'] .progress-steps__icon::after {
+  position: absolute;
+  width: 13px;
+  height: 2px;
+  border-radius: 1px;
+  background: currentColor;
+  content: '';
+  transform: rotate(45deg);
+}
+
+.progress-steps [data-state='rejected'] .progress-steps__icon::after {
+  transform: rotate(-45deg);
+}
+
+.progress-steps__copy {
+  display: grid;
+  gap: 1px;
+  min-width: 0;
+  font-size: clamp(12px, 2vw, 14px);
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+  word-break: keep-all;
+}
+
+.progress-steps__copy > span {
+  font-size: 12px;
+  font-weight: 650;
+}

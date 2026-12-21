@@ -2,7 +2,6 @@ import { useLayoutEffect } from 'react'
 import type { PropsWithChildren, ReactNode } from 'react'
 import { NavLink, useLocation, useOutletContext } from 'react-router'
 import type { SiteRouteContext } from '@/App'
-import { useToast } from '@/components/common/useToast'
 import './MyPageLayout.css'
 
 type MyPageLayoutProps = PropsWithChildren<{
@@ -15,14 +14,12 @@ type MyPageLayoutProps = PropsWithChildren<{
 
 type MenuItem = {
   label: string
-  path?: string
-  onClick?: () => void
+  path: string
 }
 
 export default function MyPageLayout({ title, guestMessage, description, actions, className, children }: MyPageLayoutProps) {
-  const { account, onOpenLogin, onOpenSellerRegistration } = useOutletContext<SiteRouteContext>()
+  const { account, onOpenLogin } = useOutletContext<SiteRouteContext>()
   const { search, hash } = useLocation()
-  const { showAlert } = useToast()
   const mainClass = className ? `my-profile ${className}` : 'my-profile'
 
   useLayoutEffect(() => {
@@ -46,10 +43,6 @@ export default function MyPageLayout({ title, guestMessage, description, actions
     )
   }
 
-  function showFeatureNotice(label: string) {
-    void showAlert({ title: `${label} 화면을 준비 중이에요.` })
-  }
-
   const menuGroups: { label: string; items: MenuItem[] }[] = [
     {
       label: '내 계정',
@@ -71,7 +64,7 @@ export default function MyPageLayout({ title, guestMessage, description, actions
       label: '판매',
       items: [{
         label: account.isSeller ? '판매자 센터' : '판매자 등록 신청',
-        onClick: account.isSeller ? undefined : onOpenSellerRegistration,
+        path: account.isSeller ? '/seller' : '/my/seller-application',
       }],
     },
   ]
@@ -90,12 +83,8 @@ export default function MyPageLayout({ title, guestMessage, description, actions
           {menuGroups.map((group) => (
             <section className="my-profile__nav-group" aria-label={group.label} key={group.label}>
               <h2>{group.label}</h2>
-              {group.items.map((item) => item.path ? (
+              {group.items.map((item) => (
                 <NavLink key={item.label} to={{ pathname: item.path, search }} end>{item.label}</NavLink>
-              ) : (
-                <button key={item.label} type="button" onClick={item.onClick ?? (() => showFeatureNotice(item.label))}>
-                  {item.label}
-                </button>
               ))}
             </section>
           ))}

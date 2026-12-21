@@ -8,11 +8,15 @@ import WalletPage from '@/features/payment/pages/WalletPage'
 import PerformanceDetailPage from '@/features/performance/pages/PerformanceDetailPage'
 import PerformanceHomePage from '@/features/performance/pages/PerformanceHomePage'
 import SeatSelectionPage from '@/features/performance/pages/SeatSelectionPage'
+import SellerPerformanceRegistrationPage from '@/features/performance/pages/SellerPerformanceRegistrationPage'
+import SellerShowsPage from '@/features/performance/pages/SellerShowsPage'
+import SellerSettlementPage from '@/features/settlement/pages/SellerSettlementPage'
 import ExchangeBoardPage from '@/features/ticket/pages/ExchangeBoardPage'
 import ExchangeCompletePage from '@/features/ticket/pages/ExchangeCompletePage'
 import MyExchangePage from '@/features/ticket/pages/MyExchangePage'
 import MyTicketsPage from '@/features/ticket/pages/MyTicketsPage'
 import MyProfilePage from '@/features/user/pages/MyProfilePage'
+import SellerApplicationPage from '@/features/user/pages/SellerApplicationPage'
 import App from './App'
 import NotFoundPage from './pages/NotFoundPage'
 
@@ -36,6 +40,12 @@ export default function AppRouter() {
           <Route path="my/wallet" element={<WalletPage />} />
           <Route path="my/profile" element={<MyProfilePage />} />
           <Route path="my/withdraw" element={<MyProfilePage key="withdraw" view="withdraw" />} />
+          <Route path="my/seller-application" element={<SellerApplicationPage />} />
+          <Route path="seller">
+            <Route index element={<SellerShowsPage />} />
+            <Route path="performances/new" element={<SellerPerformanceRegistrationPage />} />
+            <Route path="settlements" element={<SellerSettlementPage />} />
+          </Route>
         </Route>
         <Route path="*" element={<NotFoundPage />} />
       </Routes>

@@ -1,0 +1,365 @@
+.seller-header .site-header__inner {
+  max-width: 1280px;
+  gap: clamp(16px, 2.6vw, 34px);
+}
+
+.seller-header__identity {
+  --zari-logo-width: 122px;
+
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  gap: 10px;
+}
+
+.seller-header__switcher {
+  position: relative;
+  flex: none;
+  font-size: 12px;
+}
+
+.seller-header__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: var(--zari-gold);
+  color: var(--zari-navy);
+  cursor: pointer;
+  font-weight: 750;
+  list-style: none;
+  white-space: nowrap;
+}
+
+.seller-header__badge::-webkit-details-marker {
+  display: none;
+}
+
+.seller-header__badge:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+.seller-header__switcher[open] .seller-header__badge svg {
+  transform: rotate(180deg);
+}
+
+.seller-header__switcher .seller-header__buyer-link {
+  position: absolute;
+  z-index: 1;
+  inset: calc(100% + 6px) 0 auto;
+  display: block;
+  padding: 8px 5px;
+  border: 1px solid var(--zari-line);
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 6px 20px #0f173734;
+  color: var(--zari-navy);
+  font-weight: 650;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.seller-header__switcher .seller-header__buyer-link:hover {
+  background: #f4f6fc;
+}
+
+.seller-header__business {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  margin-inline-start: auto;
+  color: var(--zari-gold);
+  white-space: nowrap;
+}
+
+.seller-header__business > svg {
+  flex: none;
+}
+
+.seller-header__name {
+  min-width: 0;
+  max-width: 14rem;
+  overflow: hidden;
+  font-size: 14px;
+  text-overflow: ellipsis;
+}
+
+.site-footer--seller .site-footer__links a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.seller-page {
+  background: #f4f5f8;
+}
+
+.seller-page__inner {
+  display: grid;
+  max-width: 1280px;
+  gap: 16px;
+  margin-inline: auto;
+  padding: clamp(20px, 3vw, 34px) clamp(14px, 3vw, 32px) 52px;
+}
+
+.seller-page__heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+}
+
+.seller-page__heading h1 {
+  font-size: clamp(22px, 3vw, 25px);
+  font-weight: 800;
+}
+
+.seller-page__heading p {
+  max-width: 60rem;
+  margin-top: 3px;
+  color: var(--zari-muted);
+  font-size: 14px;
+}
+
+.seller-page .seller-primary {
+  display: inline-flex;
+  min-height: 46px;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 17px;
+  border: 1px solid var(--zari-navy);
+  border-radius: 8px;
+  background: var(--zari-navy);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 750;
+  text-align: center;
+}
+
+.seller-page .seller-primary:hover {
+  background: #303b72;
+}
+
+.seller-panel {
+  min-width: 0;
+  border: 1px solid var(--zari-line);
+  border-radius: 10px;
+  background: #fff;
+}
+
+.seller-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 0;
+}
+
+.seller-metrics__item {
+  display: grid;
+  align-content: start;
+  gap: 5px;
+  padding: 16px 18px;
+}
+
+.seller-metrics__item dt {
+  color: var(--zari-muted);
+  font-size: 13px;
+}
+
+.seller-metrics__item dd {
+  margin: 0;
+}
+
+.seller-metrics__value {
+  font-size: clamp(20px, 2.8vw, 24px);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.seller-metrics__description {
+  color: var(--zari-muted);
+  font-size: 12px;
+}
+
+.seller-metrics__description a {
+  color: var(--zari-navy);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.seller-table {
+  overflow-x: auto;
+  padding: 4px 10px;
+}
+
+.seller-table table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.seller-table :is(th, td) {
+  padding: 12px;
+  font-size: 14px;
+}
+
+.seller-table th {
+  color: var(--zari-muted);
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.seller-table td {
+  border-top: 1px solid var(--zari-line);
+}
+
+.seller-table .seller-table__number {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.seller-table__secondary {
+  margin-top: 2px;
+  color: var(--zari-muted);
+  font-size: 13px;
+}
+
+.seller-table__mobile-label {
+  display: none;
+}
+
+.seller-status {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: #eef0f6;
+  color: #33437a;
+  font-size: 12px;
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+.seller-status[data-tone='info'] {
+  background: #e9edfb;
+  color: var(--zari-navy);
+}
+
+.seller-status[data-tone='neutral'] {
+  background: #eef0f4;
+  color: var(--zari-muted);
+}
+
+.seller-status[data-tone='warning'] {
+  background: #fff2d2;
+  color: #80531a;
+}
+
+.seller-page .seller-panel__heading {
+  font-size: 17px;
+  font-weight: 800;
+}
+
+@media (max-width: 880px) {
+  .seller-header .site-header__inner {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    gap: 2px 12px;
+    min-height: 0;
+    padding-block: 8px 2px;
+  }
+
+  .seller-header__identity {
+    grid-area: 1 / 1 / auto / -1;
+  }
+
+  .seller-header .site-header__nav {
+    grid-area: 2 / 1;
+  }
+
+  .seller-header__business {
+    grid-area: 2 / 2;
+    justify-self: end;
+    max-width: 100%;
+  }
+
+  .seller-table {
+    padding: 0;
+  }
+
+  .seller-table table,
+  .seller-table tbody {
+    display: block;
+  }
+
+  .seller-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .seller-table tbody tr {
+    display: grid;
+    gap: 7px;
+    padding: 14px 16px;
+  }
+
+  .seller-table tbody tr + tr {
+    border-top: 1px solid var(--zari-line);
+  }
+
+  .seller-table td {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 0;
+    border: 0;
+    text-align: right;
+    overflow-wrap: anywhere;
+  }
+
+  .seller-table__mobile-label {
+    display: inline;
+    flex: none;
+    color: var(--zari-muted);
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 620px) {
+  .seller-header__identity {
+    --zari-logo-width: clamp(80px, 24vw, 108px);
+
+    gap: 6px;
+  }
+
+  .seller-header__switcher {
+    font-size: 11px;
+  }
+
+  .seller-header__badge {
+    padding-inline: 6px;
+  }
+
+  .seller-header__name {
+    font-size: 11px;
+  }
+
+  .seller-metrics {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .seller-metrics__item {
+    gap: 2px;
+    padding: 11px 14px;
+  }
+}
