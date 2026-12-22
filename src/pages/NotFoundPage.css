@@ -6,7 +6,6 @@
 .not-found-page {
   --not-found-navy: #1b2559;
   --not-found-ink: #161a26;
-  --not-found-gold: #ffc933;
 
   display: flex;
   flex: 1;
@@ -51,70 +50,20 @@
 }
 
 .not-found-page__illustration {
-  position: relative;
   display: grid;
+  grid-template-rows: minmax(0, 1fr);
   place-items: center;
-  isolation: isolate;
   width: min(100%, 13rem);
   height: 6.75rem;
   margin: 0 auto 1.125rem;
-  transform: scale(0.86);
-}
-
-.not-found-page__illustration::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background:
-    radial-gradient(circle at 12% 68%, #aebbf7 0 0.16rem, transparent 0.2rem),
-    radial-gradient(circle at 85% 80%, #ffc933 0 0.14rem, transparent 0.18rem),
-    radial-gradient(ellipse, #e5ebff 12%, #edf0ff 46%, transparent 73%);
-}
-
-.not-found-page__illustration::after {
-  content: '';
-  position: absolute;
-  top: 0.65rem;
-  right: 1.2rem;
-  width: 1rem;
-  height: 1rem;
-  background: var(--not-found-gold);
-  clip-path: polygon(50% 0, 64% 36%, 100% 50%, 64% 64%, 50% 100%, 36% 64%, 0 50%, 36% 36%);
 }
 
 .not-found-page__ticket {
-  position: relative;
-  width: 8.5rem;
-  height: 4.25rem;
-  border-radius: 0.75rem;
-  background:
-    linear-gradient(90deg, transparent 72%, var(--not-found-gold) 72%),
-    linear-gradient(145deg, #4254a0, var(--not-found-navy) 75%);
-  mask:
-    radial-gradient(circle at 0 50%, transparent 0.4rem, #000 0.43rem) left / 51% 100% no-repeat,
-    radial-gradient(circle at 100% 50%, transparent 0.4rem, #000 0.43rem) right / 51% 100% no-repeat;
-  transform: rotate(-11deg);
-}
-
-.not-found-page__ticket::before {
-  content: '';
-  position: absolute;
-  inset-block: 0.6rem;
-  left: 72%;
-  border-left: 1px dashed rgb(255 255 255 / 76%);
-}
-
-.not-found-page__ticket::after {
-  content: '';
-  position: absolute;
-  top: 1.65rem;
-  left: 1.2rem;
-  width: 2.45rem;
-  height: 0.25rem;
-  border-radius: 1rem;
-  background: #fff;
-  box-shadow: 0 0.65rem 0 #c9d2f5;
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 
 .not-found-page__card h1 {
@@ -209,10 +158,10 @@
 
 @keyframes not-found-ticket-float {
   0%, 100% {
-    transform: translateY(0) rotate(-11deg);
+    transform: translateY(0);
   }
 
   50% {
-    transform: translateY(-0.45rem) rotate(-6deg);
+    transform: translateY(-0.45rem) rotate(5deg);
   }
 }

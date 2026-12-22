@@ -34,11 +34,6 @@ export class ApiError extends Error {
     }
 }
 
-const serverError: ApiErrorFeedback = {
-    severity: 'error',
-    message: '서비스에 문제가 생겼어요. 잠시 후 다시 시도해 주세요.',
-}
-
 const networkError: ApiErrorFeedback = {
     severity: 'error',
     message: '서버에 연결할 수 없어요. 잠시 후 다시 시도해 주세요.',
@@ -49,32 +44,15 @@ const unknownError: ApiErrorFeedback = {
     message: '요청을 처리하지 못했어요. 잠시 후 다시 시도해 주세요.',
 }
 
-const authenticationError: ApiErrorFeedback = {
+const clientError: ApiErrorFeedback = {
     severity: 'warning',
-    message: '인증에 실패했어요. 로그인 정보를 확인해 주세요.',
+    message: '요청 내용을 다시 확인해 주세요.',
 }
 
-const permissionError: ApiErrorFeedback = {
-    severity: 'warning',
-    message: '이 작업을 할 권한이 없어요.',
-}
-
-const apiErrorMessages: Partial<Record<number, ApiErrorFeedback>> = {
-    1: { severity: 'warning', message: '로그인 시간이 만료됐어요. 다시 로그인해 주세요.' },
-    2: { severity: 'warning', message: '인증 정보를 확인하고 다시 로그인해 주세요.' },
-    11: { severity: 'warning', message: '입력한 내용을 확인해 주세요.' },
-    12: { severity: 'warning', message: '요청한 정보를 찾을 수 없어요.' },
-    13: { severity: 'warning', message: '이미 등록된 항목이에요.' },
-    14: permissionError,
-    15: { severity: 'warning', message: '현재 상태에서는 이 작업을 진행할 수 없어요.' },
-    101: { severity: 'warning', message: '요청 내용을 다시 확인해 주세요.' },
-    500: serverError,
-    501: authenticationError,
-}
-
-const httpErrorMessages: Partial<Record<number, ApiErrorFeedback>> = {
-    401: authenticationError,
-    403: permissionError,
+// TODO: 회원 도메인 담당자가 토큰 오류(1, 2)에 errMsg를 연결한 뒤 이 임시 문구를 제거한다.
+const tokenErrorMessages: Partial<Record<number, string>> = {
+    1: '로그인 시간이 만료됐어요. 다시 로그인해 주세요.',
+    2: '인증 정보를 확인하고 다시 로그인해 주세요.',
 }
 
 type ApiErrorListener = (error: ApiError) => void
@@ -133,13 +111,20 @@ export async function requestApi<T extends ApiResponse>(
     if (response.ok && body?.errNo === 0) return body
 
     const errNo = typeof body?.errNo === 'number' ? body.errNo : undefined
-    const feedback = errNo === undefined ? undefined : apiErrorMessages[errNo]
-    const message = response.status >= 500
-        ? serverError
-        : feedback ?? httpErrorMessages[response.status] ?? unknownError
+    const { status } = response
+    const isClientError = status >= 400 && status < 500
+    const isApiServerError = status >= 500 && errNo === 500
+    const fallback = isClientError ? clientError : unknownError
+    const serverMessage = (isClientError || isApiServerError) && typeof body?.errMsg === 'string'
+        ? body.errMsg.trim()
+        : ''
+    const tokenMessage = isClientError && errNo !== undefined ? tokenErrorMessages[errNo] : undefined
 
     return rejectRequest(
-        new ApiError(message, { errNo, httpStatus: response.status }),
+        new ApiError(
+            { ...fallback, message: serverMessage || tokenMessage || fallback.message },
+            { errNo, httpStatus: status },
+        ),
         showErrorAlert,
     )
 }

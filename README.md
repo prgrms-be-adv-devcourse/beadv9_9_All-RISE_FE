@@ -22,6 +22,7 @@ npm run dev
 | 명령 | 용도 |
 | --- | --- |
 | `npm run lint` | Oxlint로 코드 검사 |
+| `npm test` | 공통 API 응답과 오류 처리 테스트 실행 |
 | `npm run build` | TypeScript 타입 검사 및 배포용 파일 생성 |
 
 ## 공통 알림
@@ -55,7 +56,7 @@ export function AlertExample() {
 
 ### API 요청 실패 알림 받기
 
-각 도메인의 `api.ts`에서 `@/api/client`의 `requestApi()`로 요청하면, 실패 시 공통 경고·오류 알림이 자동으로 표시됩니다.
+각 도메인의 `api.ts`에서 `@/api/client`의 `requestApi()`를 사용합니다. HTTP 상태가 `2xx`이고 `errNo`가 `0`이면 응답 본문을 반환합니다.
 
 ```ts
 import { requestApi } from '@/api/client'
@@ -65,7 +66,17 @@ export function getMyOrders() {
 }
 ```
 
-`/api/orders/me`는 예시 경로입니다. 폼 입력란에 오류를 직접 표시하는 요청에는 `requestApi(path, { showErrorAlert: false })`를 사용합니다.
+`/api/orders/me`는 예시 경로입니다. 로컬 개발 서버의 `/api` 요청은 Vite 프록시를 통해 `http://localhost:8080`으로 전달됩니다.
+
+요청에 실패하면 기본적으로 공통 알림을 표시하고 `ApiError`를 던집니다. 응답에서 확인한 `errNo`와 `httpStatus`는 `ApiError`에 담깁니다.
+
+| 실패 상황 | 공통 알림 문구 |
+| --- | --- |
+| HTTP `4xx` | 백엔드의 `errMsg`를 우선 사용합니다. 문구가 비어 있으면 프론트 기본 안내를 사용합니다. |
+| HTTP `5xx` | 백엔드의 공통 서버 오류(`errNo: 500`) 응답에 포함된 `errMsg`를 사용합니다. 문구가 비어 있거나 프록시 오류 등으로 공통 응답을 읽을 수 없으면 프론트 기본 안내를 사용합니다. |
+| 연결 실패 또는 예상과 다른 응답 | 상황에 맞는 프론트 공통 안내를 표시합니다. |
+
+폼 입력란에 오류를 직접 표시하는 요청에는 `requestApi(path, { showErrorAlert: false })`를 사용합니다. 호출부에서 `ApiError`를 받아 필요한 안내를 표시할 수 있습니다.
 
 ## Oxlint 주요 검사 항목
 

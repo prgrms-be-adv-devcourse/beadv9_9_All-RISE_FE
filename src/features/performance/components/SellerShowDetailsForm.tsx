@@ -1,12 +1,16 @@
 import { useEffect, useRef, useState } from 'react'
-import type { ChangeEvent, FormEvent } from 'react'
+import type { ChangeEvent, SubmitEvent } from 'react'
 import { Link } from 'react-router'
 import type { To } from 'react-router'
 import { performanceCategories } from '../data/homePerformances'
 import { sellerShowTime } from '../data/sellerShowRegistration'
 import type { SellerShowDraft, SellerShowSession } from '../data/sellerShowRegistration'
 
-const categories = performanceCategories.filter((category) => category.id !== 'all')
+type SellerShowCategory = Exclude<(typeof performanceCategories)[number], { id: 'all' }>
+
+const categories = performanceCategories.filter(
+  (category): category is SellerShowCategory => category.id !== 'all',
+)
 
 const sessionFields = [
   { name: 'startsAt', label: '공연 시작' },
@@ -49,7 +53,7 @@ export default function SellerShowDetailsForm({ showsTo, onNext }: SellerShowDet
     posterButton.current?.focus()
   }
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault()
     const data = new FormData(event.currentTarget)
     const field = (name: string) => String(data.get(name) ?? '').trim()
@@ -61,7 +65,8 @@ export default function SellerShowDetailsForm({ showsTo, onNext }: SellerShowDet
       return
     }
 
-    for (const [index, session] of sessions.entries()) {
+    for (let index = 0; index < sessions.length; index += 1) {
+      const session = sessions[index]
       const prefix = (index + 1) + '회차의 '
       const startsAt = sellerShowTime(session.startsAt)
       const endsAt = sellerShowTime(session.endsAt)

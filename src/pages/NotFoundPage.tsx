@@ -1,4 +1,5 @@
 import { Link } from 'react-router'
+import ticketArt from '@/assets/ticket.png'
 import ZariBrand from '@/components/layout/ZariBrand'
 import './NotFoundPage.css'
 
@@ -12,7 +13,7 @@ export default function NotFoundPage() {
       <main className="not-found-page__main">
         <section className="not-found-page__card" aria-labelledby="not-found-title">
           <div className="not-found-page__illustration" aria-hidden="true">
-            <span className="not-found-page__ticket" />
+            <img className="not-found-page__ticket" src={ticketArt} alt="" width={384} height={256} />
           </div>
           <h1 id="not-found-title">페이지를 찾을 수 없습니다</h1>
           <p className="not-found-page__message">입력한 주소를 다시 확인해 주세요.</p>
