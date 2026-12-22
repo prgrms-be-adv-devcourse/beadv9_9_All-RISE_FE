@@ -2,6 +2,7 @@ import { useLayoutEffect } from 'react'
 import type { PropsWithChildren, ReactNode } from 'react'
 import { NavLink, useLocation, useOutletContext } from 'react-router'
 import type { SiteRouteContext } from '@/App'
+import MobileNavigation from './MobileNavigation'
 import './MyPageLayout.css'
 
 type MyPageLayoutProps = PropsWithChildren<{
@@ -19,7 +20,7 @@ type MenuItem = {
 
 export default function MyPageLayout({ title, guestMessage, description, actions, className, children }: MyPageLayoutProps) {
   const { account, onOpenLogin } = useOutletContext<SiteRouteContext>()
-  const { search, hash } = useLocation()
+  const { hash, pathname, search } = useLocation()
   const mainClass = className ? `my-profile ${className}` : 'my-profile'
 
   useLayoutEffect(() => {
@@ -69,9 +70,28 @@ export default function MyPageLayout({ title, guestMessage, description, actions
     },
   ]
 
+  const navigation = (
+    <nav className="my-profile__nav" aria-label="마이페이지 메뉴">
+      {menuGroups.map((group) => (
+        <section className="my-profile__nav-group" aria-label={group.label} key={group.label}>
+          <h2>{group.label}</h2>
+          {group.items.map((item) => (
+            <NavLink key={item.label} to={{ pathname: item.path, search }} end>{item.label}</NavLink>
+          ))}
+        </section>
+      ))}
+    </nav>
+  )
+
   return (
     <main className={mainClass}>
       <div className="my-profile__layout">
+        <div className="my-profile__sidebar">
+          <div className="my-profile__nav-desktop my-profile__panel">{navigation}</div>
+          <MobileNavigation label="마이페이지 메뉴" className="my-profile__nav-mobile my-profile__panel" key={pathname}>
+            {navigation}
+          </MobileNavigation>
+        </div>
         <header className="my-profile__heading">
           <div>
             <h1>{title}</h1>
@@ -79,16 +99,6 @@ export default function MyPageLayout({ title, guestMessage, description, actions
           </div>
           {actions}
         </header>
-        <nav className="my-profile__nav my-profile__panel" aria-label="마이페이지 메뉴">
-          {menuGroups.map((group) => (
-            <section className="my-profile__nav-group" aria-label={group.label} key={group.label}>
-              <h2>{group.label}</h2>
-              {group.items.map((item) => (
-                <NavLink key={item.label} to={{ pathname: item.path, search }} end>{item.label}</NavLink>
-              ))}
-            </section>
-          ))}
-        </nav>
         <div className="my-profile__content">{children}</div>
       </div>
     </main>

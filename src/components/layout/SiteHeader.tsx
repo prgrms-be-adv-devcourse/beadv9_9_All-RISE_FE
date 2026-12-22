@@ -5,6 +5,7 @@ import type { AuthMode } from '@/features/user/components/AuthDialog'
 import ZariBrand from './ZariBrand'
 
 export type HeaderAccount = {
+  name: string
   isSeller: boolean
   cartSeatCount?: number
   exchangeCount?: number
@@ -93,11 +94,16 @@ function AccountMenu({
         ref={triggerRef}
         className="site-header__action site-header__account-toggle"
         type="button"
+        aria-label={`${account.name} 마이페이지 메뉴`}
         aria-expanded={open}
         aria-controls={menuId}
         onClick={() => setOpen(!open)}
       >
-        마이페이지
+        <svg className="site-header__account-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
+          <circle cx="12" cy="8" r="3.5" />
+          <path d="M5 20v-1a7 7 0 0 1 14 0v1" />
+        </svg>
+        <span className="site-header__account-name">{account.name}</span>
         <svg className="site-header__account-chevron" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4">
           <path d="m6 9 6 6 6-6" />
         </svg>

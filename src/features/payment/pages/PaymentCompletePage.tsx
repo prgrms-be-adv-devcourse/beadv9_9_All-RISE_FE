@@ -2,12 +2,14 @@ import { useLayoutEffect } from 'react'
 import { Link, useLocation, useOutletContext } from 'react-router'
 import type { SiteRouteContext } from '@/App'
 import { formatCartPrice } from '@/features/order/hooks/useCartPreview'
+import { getPaymentResultExample } from '../hooks/usePaymentPreview'
 import './PaymentPage.css'
 
 export default function PaymentCompletePage() {
   const { account, payment } = useOutletContext<SiteRouteContext>()
-  const { search } = useLocation()
-  const { receipt } = payment
+  const location = useLocation()
+  const { example, search } = getPaymentResultExample(location.search, 'success')
+  const receipt = example?.receipt ?? payment.receipt
 
   useLayoutEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' })
@@ -43,7 +45,7 @@ export default function PaymentCompletePage() {
             </div>
             <h1 id="payment-complete-title">예매가 완료되었습니다</h1>
             <p>주문번호 {receipt.orderNumber} · 예치금 {formatCartPrice(receipt.orderAmount)} 결제</p>
-            <span className="payment-preview-label">개발 미리보기</span>
+            <span className="payment-preview-label">{example ? '결제 결과 미리보기' : '개발 미리보기'}</span>
           </header>
           <ul className="payment-complete__performances">
             {performances.map((performance) => (
@@ -79,7 +81,9 @@ export default function PaymentCompletePage() {
             <Link className="payment-button payment-button--primary" to={{ pathname: '/my/tickets', search }}>
               내 티켓 보기
             </Link>
-            <Link className="payment-button" to={{ pathname: '/', search }}>공연 더 보기</Link>
+            <Link className="payment-button" to={{ pathname: example ? '/cart' : '/', search }}>
+              {example ? '장바구니로 돌아가기' : '공연 더 보기'}
+            </Link>
           </div>
         </section>
       </div>

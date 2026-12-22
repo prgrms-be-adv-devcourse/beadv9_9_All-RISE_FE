@@ -17,6 +17,27 @@ npm run dev
 
 기본 주소는 `http://localhost:5173`입니다.
 
+## 발표용 화면 미리보기
+
+| 화면 | 개발 서버 주소 |
+| --- | --- |
+| 로그인 전 공연 화면 | [localhost:5173](http://localhost:5173/) |
+| 로그인 후 미리보기 | [localhost:5173/?preview=account-header](http://localhost:5173/?preview=account-header) |
+| 판매자 센터 | [localhost:5173/seller](http://localhost:5173/seller) |
+| 관리자 콘솔 | [localhost:5173/admin](http://localhost:5173/admin) |
+
+미리보기는 예시 계정과 데이터를 사용합니다. 팀에 링크를 공유할 때는 팀원이 접속할 수 있는 프론트엔드 주소 뒤에 위 경로를 붙입니다.
+
+장바구니의 결제 성공·실패 미리보기 버튼을 누르면 각 결과 화면이 열립니다.
+
+공유용 정적 파일은 다음 명령으로 생성합니다.
+
+```sh
+npm run build -- --mode demo
+```
+
+호스팅에서 위 경로로 바로 접속할 수 있도록 SPA 폴백을 `index.html`로 설정합니다.
+
 ## 코드 검사와 빌드
 
 | 명령 | 용도 |

@@ -1,4 +1,6 @@
-import { BrowserRouter, Route, Routes } from 'react-router'
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router'
+import AdminLayout from '@/components/layout/AdminLayout'
+import AdminHomePage from '@/pages/admin/AdminHomePage'
 import CartPage from '@/features/order/pages/CartPage'
 import OrdersPage from '@/features/order/pages/OrdersPage'
 import CheckoutPage from '@/features/payment/pages/CheckoutPage'
@@ -16,9 +18,17 @@ import ExchangeCompletePage from '@/features/ticket/pages/ExchangeCompletePage'
 import MyExchangePage from '@/features/ticket/pages/MyExchangePage'
 import MyTicketsPage from '@/features/ticket/pages/MyTicketsPage'
 import MyProfilePage from '@/features/user/pages/MyProfilePage'
+import { demoPreviewEnabled } from '@/features/user/hooks/useAccountPreview'
 import SellerApplicationPage from '@/features/user/pages/SellerApplicationPage'
 import App from './App'
 import NotFoundPage from './pages/NotFoundPage'
+
+function BuyerPreviewRedirect() {
+  const { search, hash } = useLocation()
+  const params = new URLSearchParams(search)
+  if (params.get('preview') !== 'account-header-seller') params.set('preview', 'account-header')
+  return <Navigate to={{ pathname: '/', search: params.toString(), hash }} replace />
+}
 
 export default function AppRouter() {
   return (
@@ -26,6 +36,12 @@ export default function AppRouter() {
       <Routes>
         <Route element={<App />}>
           <Route index element={<PerformanceHomePage />} />
+          {demoPreviewEnabled && (
+            <>
+              <Route path="preview/signed-in" element={<BuyerPreviewRedirect />} />
+              <Route path="buyer" element={<BuyerPreviewRedirect />} />
+            </>
+          )}
           <Route path="performances/:performanceId" element={<PerformanceDetailPage />} />
           <Route path="performances/:performanceId/seats" element={<SeatSelectionPage />} />
           <Route path="cart" element={<CartPage />} />
@@ -47,6 +63,11 @@ export default function AppRouter() {
             <Route path="settlements" element={<SellerSettlementPage />} />
           </Route>
         </Route>
+        {demoPreviewEnabled && (
+          <Route path="admin" element={<AdminLayout />}>
+            <Route index element={<AdminHomePage />} />
+          </Route>
+        )}
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </BrowserRouter>

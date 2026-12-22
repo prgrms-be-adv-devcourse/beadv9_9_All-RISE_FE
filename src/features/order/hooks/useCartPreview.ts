@@ -39,7 +39,7 @@ export function getCartAmounts(seats: readonly { price: number }[]) {
   return { ticketAmount, bookingFee, orderAmount: ticketAmount + bookingFee }
 }
 
-function createPreviewSeats(now = Date.now()): CartSeat[] {
+export function createPreviewSeats(now = Date.now()): CartSeat[] {
   const winterLive = {
     performanceId: 'winter-live',
     sessionId: '1',

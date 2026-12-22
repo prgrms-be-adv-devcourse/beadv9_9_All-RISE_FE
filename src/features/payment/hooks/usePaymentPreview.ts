@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react'
-import { getCartAmounts } from '@/features/order/hooks/useCartPreview'
+import { createPreviewSeats, getCartAmounts } from '@/features/order/hooks/useCartPreview'
 import type { CartPreview, CartSeatView } from '@/features/order/hooks/useCartPreview'
+import { demoPreviewEnabled } from '@/features/user/hooks/useAccountPreview'
 
 import {
   initialWalletTransactions,
@@ -55,6 +56,51 @@ const initialPayment: PreviewPaymentState = {
   failure: null,
 }
 
+function createCheckoutOrder(orderNumber: string, selectedSeats: readonly CheckoutSeat[]): CheckoutOrder {
+  const seats = selectedSeats.map(({ id, performanceId, sessionId, title, performanceInfo, startsAt, seatNumber, grade, price, expiresAt }) => ({
+    id, performanceId, sessionId, title, performanceInfo, startsAt, seatNumber, grade, price, expiresAt,
+  }))
+
+  return {
+    orderNumber,
+    seats,
+    expiresAt: Math.min(...seats.map((seat) => seat.expiresAt)),
+    ...getCartAmounts(seats),
+  }
+}
+
+function createPaymentReceipt(order: CheckoutOrder): PaymentReceipt {
+  return {
+    orderNumber: order.orderNumber,
+    orderAmount: order.orderAmount,
+    tickets: order.seats.map((seat, index) => ({
+      ...seat,
+      ticketNumber: `TK-${order.orderNumber.slice(-4)}-${String(index + 1).padStart(4, '0')}`,
+    })),
+  }
+}
+
+export function getPaymentResultExample(search: string, outcome: 'success' | 'fail') {
+  const params = new URLSearchParams(search)
+  if (!demoPreviewEnabled || params.get('paymentPreview') !== outcome) {
+    return { example: null, search }
+  }
+
+  params.delete('paymentPreview')
+  const now = Date.now()
+  const heldSeats = createPreviewSeats(now).filter((seat) => seat.selected).map((seat) => ({
+    ...seat,
+    remainingSeconds: Math.ceil((seat.expiresAt - now) / 1_000),
+  }))
+  const order = createCheckoutOrder('ORD-20261214-0042', heldSeats)
+  const failure: PaymentFailure = { order, reason: 'seat-confirmation', refundedAmount: order.orderAmount }
+
+  return {
+    example: { receipt: createPaymentReceipt(order), failure, heldSeats },
+    search: params.toString(),
+  }
+}
+
 export function usePaymentPreview(active: boolean, cart: CartPreview) {
   const [state, setState] = useState(initialPayment)
   const latestState = useRef(state)
@@ -77,16 +123,9 @@ export function usePaymentPreview(active: boolean, cart: CartPreview) {
       return false
     }
 
-    const seats = selectedSeats.map(({ id, performanceId, sessionId, title, performanceInfo, startsAt, seatNumber, grade, price, expiresAt }) => ({
-      id, performanceId, sessionId, title, performanceInfo, startsAt, seatNumber, grade, price, expiresAt,
-    }))
     const current = latestState.current
-    const order: CheckoutOrder = {
-      orderNumber: `ORD-20261214-${String(current.orderSequence).padStart(4, '0')}`,
-      seats,
-      expiresAt: Math.min(...seats.map((seat) => seat.expiresAt)),
-      ...getCartAmounts(seats),
-    }
+    const orderNumber = `ORD-20261214-${String(current.orderSequence).padStart(4, '0')}`
+    const order = createCheckoutOrder(orderNumber, selectedSeats)
 
     updatePayment({ ...current, order, orderSequence: current.orderSequence + 1, failure: null })
     return true
@@ -155,15 +194,11 @@ export function usePaymentPreview(active: boolean, cart: CartPreview) {
       return 'failed'
     }
 
-    const tickets = order.seats.map((seat, index) => ({
-      ...seat,
-      ticketNumber: `TK-${order.orderNumber.slice(-4)}-${String(index + 1).padStart(4, '0')}`,
-    }))
     updatePayment({
       ...current,
       walletTransactions: recordWalletTransactions(current.walletTransactions, debit),
       order: null,
-      receipts: [{ orderNumber: order.orderNumber, orderAmount: order.orderAmount, tickets }, ...current.receipts],
+      receipts: [createPaymentReceipt(order), ...current.receipts],
       failure: null,
     })
     cart.removeSeats(order.seats.map((seat) => seat.id))

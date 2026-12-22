@@ -2,6 +2,7 @@ import { useLayoutEffect } from 'react'
 import { Link, useLocation, useOutletContext } from 'react-router'
 import type { SiteRouteContext } from '@/App'
 import { CART_EXPIRY_WARNING_SECONDS, formatCartPrice, formatSeatHoldTime } from '@/features/order/hooks/useCartPreview'
+import { getPaymentResultExample } from '../hooks/usePaymentPreview'
 import type { PaymentFailure } from '../hooks/usePaymentPreview'
 import './PaymentPage.css'
 
@@ -13,8 +14,9 @@ const failureMessages: Record<PaymentFailure['reason'], string> = {
 
 export default function PaymentFailedPage() {
   const { account, cart, payment } = useOutletContext<SiteRouteContext>()
-  const { search } = useLocation()
-  const { failure } = payment
+  const location = useLocation()
+  const { example, search } = getPaymentResultExample(location.search, 'fail')
+  const failure = example?.failure ?? payment.failure
   const cartTo = { pathname: '/cart', search }
 
   useLayoutEffect(() => {
@@ -36,14 +38,15 @@ export default function PaymentFailedPage() {
   }
 
   const { order, reason, refundedAmount } = failure
-  const heldSeats = order.seats.flatMap((seat) => {
+  const heldSeats = example?.heldSeats ?? order.seats.flatMap((seat) => {
     const held = cart.seats.find((current) => (
       current.id === seat.id && current.expiresAt === seat.expiresAt && current.remainingSeconds > 0
     ))
     return held ? [held] : []
   })
-  const canRetry = payment.orderAvailable && payment.order?.orderNumber === order.orderNumber
+  const canRetry = !example && payment.orderAvailable && payment.order?.orderNumber === order.orderNumber
   const hasRefund = refundedAmount > 0
+  const showWalletHistory = hasRefund && !example
 
   return (
     <main className="payment-page payment-page--failed">
@@ -57,7 +60,7 @@ export default function PaymentFailedPage() {
             </div>
             <h1 id="payment-failed-title">결제가 완료되지 않았습니다</h1>
             <p>주문번호 {order.orderNumber} · {failureMessages[reason]}</p>
-            <span className="payment-preview-label">개발 미리보기</span>
+            <span className="payment-preview-label">{example ? '결제 결과 미리보기' : '개발 미리보기'}</span>
           </header>
           <div className="payment-failed__notice">
             <strong>
@@ -83,7 +86,7 @@ export default function PaymentFailedPage() {
                     </li>
                   ))}
                 </ul>
-                <p className="payment-help">남은 시간이 지나면 좌석은 자동으로 풀려요.</p>
+                {!example && <p className="payment-help">남은 시간이 지나면 좌석은 자동으로 풀려요.</p>}
               </>
             ) : (
               <p className="payment-help">남아 있는 좌석이 없어요. 장바구니에서 좌석을 확인해 주세요.</p>
@@ -93,7 +96,7 @@ export default function PaymentFailedPage() {
             <Link className="payment-button payment-button--primary" to={canRetry ? { pathname: '/checkout', search } : cartTo}>
               {canRetry ? '다시 결제하기' : '장바구니로 돌아가기'}
             </Link>
-            {hasRefund ? (
+            {showWalletHistory ? (
               <Link className="payment-button" to={{ pathname: '/my/wallet', search, hash: '#wallet-history' }}>
                 예치금 내역
               </Link>
@@ -101,7 +104,7 @@ export default function PaymentFailedPage() {
               <Link className="payment-button" to={cartTo}>장바구니로 돌아가기</Link>
             )}
           </div>
-          {hasRefund && canRetry && <Link className="payment-back-link" to={cartTo}>장바구니로 돌아가기</Link>}
+          {showWalletHistory && canRetry && <Link className="payment-back-link" to={cartTo}>장바구니로 돌아가기</Link>}
         </section>
       </div>
     </main>

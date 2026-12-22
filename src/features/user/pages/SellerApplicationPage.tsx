@@ -6,6 +6,7 @@ import MyPageLayout from '@/components/layout/MyPageLayout'
 import celebrationArt from '../assets/seller-approval-celebration.png'
 import SellerApplicationForm from '../components/SellerApplicationForm'
 import { businessTypeLabels } from '../data/sellerApplicationPreview'
+import { demoPreviewEnabled } from '../hooks/useAccountPreview'
 import type { SellerApplication, SellerApplicationDetails } from '../data/sellerApplicationPreview'
 import './SellerApplicationPage.css'
 
@@ -90,7 +91,7 @@ export default function SellerApplicationPage() {
   }, [status])
 
   function previewReview(decision: 'approved' | 'rejected') {
-    if (!import.meta.env.DEV || !sellerApplication.review(decision)) return
+    if (!demoPreviewEnabled || !sellerApplication.review(decision)) return
 
     const next = new URLSearchParams(searchParams)
     next.delete('sellerApplicationPreview')
@@ -123,7 +124,7 @@ export default function SellerApplicationPage() {
           >
             메인으로
           </Link>
-          {import.meta.env.DEV && (
+          {demoPreviewEnabled && (
             <div className="seller-application__preview" role="group" aria-label="심사 결과 개발 미리보기">
               <p>심사 결과 미리보기</p>
               <button className="my-profile__button" type="button" onClick={() => previewReview('approved')}>승인 완료 미리보기</button>

@@ -1,0 +1,209 @@
+.site-layout.admin-console {
+  background: #f4f5f8;
+}
+
+.admin-header .site-header__inner {
+  max-width: 1440px;
+  gap: 12px;
+}
+
+.admin-header__identity {
+  --zari-logo-width: 122px;
+
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 10px;
+}
+
+.admin-header__operator {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+  gap: 5px;
+  margin-inline-start: auto;
+  color: var(--zari-gold);
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.admin-header__operator > svg {
+  flex: none;
+}
+
+.admin-header__operator > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.admin-workspace {
+  display: grid;
+  flex: 1;
+  grid-template-columns: 176px minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(14px, 2vw, 24px);
+  width: min(100%, 1440px);
+  margin-inline: auto;
+  padding: 24px clamp(14px, 3vw, 32px) 44px;
+}
+
+.admin-workspace__main {
+  min-width: 0;
+}
+
+.admin-sidebar {
+  position: sticky;
+  top: 90px;
+  max-height: calc(100dvh - 104px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #c8cddd transparent;
+  border: 1px solid var(--zari-line);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.admin-sidebar__mobile {
+  display: none;
+}
+
+.admin-nav {
+  display: grid;
+  gap: 13px;
+  padding: 14px 9px;
+}
+
+.admin-nav__group h2 {
+  padding: 0 9px 4px;
+  color: var(--zari-muted);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.admin-nav__group ul {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.admin-nav .admin-nav__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 7px;
+  width: 100%;
+  min-height: 34px;
+  padding: 5px 9px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--zari-ink);
+  font-size: 13px;
+  text-align: start;
+}
+
+.admin-sidebar__desktop .admin-nav__item[aria-current='page'] {
+  background: #eef0fa;
+  color: var(--zari-navy);
+  font-weight: 750;
+}
+
+.admin-nav__item:disabled {
+  color: var(--zari-muted);
+  cursor: default;
+}
+
+.admin-nav__count {
+  min-width: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: #f8f0d8;
+  color: #704a12;
+  font-size: 11px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.admin-footer .site-footer__inner {
+  max-width: 1440px;
+  padding-block: 14px;
+}
+
+@media (max-width: 760px) {
+  .admin-header .site-header__inner {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 8px 10px;
+    padding-block: 8px;
+  }
+
+  .admin-header__identity {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .admin-header__operator {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+    max-width: 100%;
+  }
+
+  .admin-workspace {
+    grid-template-columns: minmax(0, 1fr);
+    padding-block-start: 14px;
+  }
+
+  .admin-sidebar {
+    position: static;
+    max-height: none;
+    border-radius: 10px;
+  }
+
+  .admin-sidebar__desktop {
+    display: none;
+  }
+
+  .admin-sidebar__mobile {
+    display: block;
+  }
+
+  .admin-sidebar__mobile .admin-nav__group h2 {
+    padding: 0 2px 6px;
+    font-size: 12px;
+    font-weight: 650;
+  }
+
+  .admin-sidebar__mobile .admin-nav__group ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .admin-sidebar__mobile .admin-nav__item {
+    min-height: 40px;
+    padding: 6px 9px;
+    border-radius: 7px;
+  }
+}
+
+@media (max-width: 560px) {
+  .admin-header__identity {
+    --zari-logo-width: clamp(76px, 24vw, 104px);
+
+    gap: 5px;
+  }
+
+  .admin-header__identity .header-view-switcher {
+    font-size: 11px;
+  }
+
+  .admin-header__identity .header-view-switcher__badge {
+    padding-inline: 5px;
+  }
+
+  .admin-header__operator {
+    font-size: clamp(10px, 3.35vw, 13px);
+  }
+}

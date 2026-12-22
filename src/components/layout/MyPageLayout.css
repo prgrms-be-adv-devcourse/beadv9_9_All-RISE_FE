@@ -43,8 +43,16 @@
   background: #fff;
 }
 
-.my-profile__nav {
+.my-profile__sidebar {
   grid-area: nav;
+  min-width: 0;
+}
+
+.my-profile__nav-mobile {
+  display: none;
+}
+
+.my-profile__nav {
   display: grid;
   gap: 14px;
   padding: 13px 10px;
@@ -77,12 +85,12 @@
   text-align: left;
 }
 
-.my-profile__nav-group :is(a:hover, button:hover, [aria-current='page']) {
+.my-profile__nav-desktop :is(a:hover, button:hover, [aria-current='page']) {
   background: #edf0fa;
   color: var(--zari-navy);
 }
 
-.my-profile__nav-group [aria-current='page'] {
+.my-profile__nav-desktop [aria-current='page'] {
   font-weight: 750;
 }
 
@@ -131,9 +139,12 @@
 }
 
 @media (min-width: 821px) {
-  .my-profile__nav {
+  .my-profile__sidebar {
     position: sticky;
     top: 96px;
+  }
+
+  .my-profile__nav-desktop {
     max-height: calc(100dvh - 112px);
     overflow-y: auto;
   }
@@ -143,24 +154,41 @@
   .my-profile__layout {
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas:
-      'heading'
       'nav'
+      'heading'
       'content';
   }
 
-  .my-profile__nav {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 7px;
+  .my-profile__nav-desktop {
+    display: none;
+  }
+
+  .my-profile__nav-mobile {
+    display: block;
+  }
+
+  .my-profile__nav-mobile .my-profile__nav-group {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .my-profile__nav-mobile .my-profile__nav-group h2 {
+    grid-column: 1 / -1;
+    padding: 0 2px;
+  }
+
+  .my-profile__nav-mobile .my-profile__nav-group a {
+    min-height: 40px;
+    padding: 6px 9px;
+    font-size: 13px;
+  }
+
+  .my-profile__nav-mobile .my-profile__nav-group a:only-of-type {
+    grid-column: 1 / -1;
   }
 }
 
 @media (max-width: 580px) {
-  .my-profile__nav-group :is(a, button) {
-    min-height: 32px;
-    padding-inline: 6px;
-    font-size: 13px;
-  }
-
   .my-profile__guest {
     margin-inline: 14px;
   }

@@ -6,6 +6,7 @@ import SiteHeader from '@/components/layout/SiteHeader'
 import type { HeaderAccount } from '@/components/layout/SiteHeader'
 import AuthDialog from '@/features/user/components/AuthDialog'
 import type { AuthMode } from '@/features/user/components/AuthDialog'
+import { useAccountPreview } from '@/features/user/hooks/useAccountPreview'
 import { useCartPreview } from '@/features/order/hooks/useCartPreview'
 import type { CartPreview } from '@/features/order/hooks/useCartPreview'
 import { usePaymentPreview } from '@/features/payment/hooks/usePaymentPreview'
@@ -37,10 +38,10 @@ export default function App() {
   const [searchParams] = useSearchParams()
   const navigate = useNavigate()
   const inSellerCenter = useMatch('/seller/*') !== null
-  const preview = import.meta.env.DEV ? searchParams.get('preview') : null
-  const memberPreview = preview === 'account-header'
-  const sellerPreview = preview === 'account-header-seller'
-  const accountPreview = memberPreview || sellerPreview
+  const { role: previewRole, reset: resetAccountPreview } = useAccountPreview(searchParams)
+  const memberPreview = previewRole === 'buyer'
+  const sellerPreview = previewRole === 'seller'
+  const accountPreview = previewRole !== null
   const cart = useCartPreview(accountPreview)
   const payment = usePaymentPreview(accountPreview, cart)
   const exchange = useExchangePreview(accountPreview)
@@ -52,6 +53,7 @@ export default function App() {
   const sellerApplication = useSellerApplicationPreview(accountPreview, sellerPreview ? 'approved' : applicationExample)
   const sellerPerformances = useSellerPerformancesPreview()
   const account = accountPreview ? {
+    name: profile.details.name,
     isSeller: sellerApplication.application?.status === 'approved',
     cartSeatCount: cart.activeSeatCount,
     exchangeCount: exchange.pendingCount,
@@ -70,6 +72,7 @@ export default function App() {
   }
 
   function leaveAccountPreview() {
+    resetAccountPreview()
     sellerApplication.reset()
     sellerPerformances.reset()
     cart.reset()

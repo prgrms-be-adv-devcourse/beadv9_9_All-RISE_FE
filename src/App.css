@@ -193,6 +193,22 @@ body:has(.auth-dialog[open]) {
   position: relative;
 }
 
+.site-header__account-toggle,
+.site-header__account-toggle:hover {
+  color: var(--zari-gold);
+}
+
+.site-header__account-name {
+  max-width: min(12rem, 24vw);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.site-header__account-icon,
+.site-header__account-chevron {
+  flex: none;
+}
+
 .site-header__account-chevron {
   transition: transform 160ms ease;
 }

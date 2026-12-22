@@ -1,4 +1,5 @@
-import { Link, NavLink, useLocation } from 'react-router'
+import { NavLink, useLocation } from 'react-router'
+import HeaderViewSwitcher from './HeaderViewSwitcher'
 import ZariBrand from './ZariBrand'
 import './SellerCenter.css'
 
@@ -17,25 +18,7 @@ export default function SellerHeader({ businessName }: { businessName?: string }
       <div className="site-header__inner">
         <div className="seller-header__identity">
           <ZariBrand to={buyerTo} />
-          <details
-            className="seller-header__switcher"
-            onBlur={(event) => {
-              if (!event.currentTarget.contains(event.relatedTarget)) event.currentTarget.open = false
-            }}
-            onKeyDown={(event) => {
-              if (event.key !== 'Escape' || !event.currentTarget.open) return
-              event.currentTarget.open = false
-              event.currentTarget.querySelector('summary')?.focus()
-            }}
-          >
-            <summary className="seller-header__badge">
-              판매자 센터
-              <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4">
-                <path d="m6 9 6 6 6-6" />
-              </svg>
-            </summary>
-            <Link className="seller-header__buyer-link" to={buyerTo}>구매 화면으로</Link>
-          </details>
+          <HeaderViewSwitcher label="판매자 센터" destinationLabel="구매 화면" to={buyerTo} />
         </div>
         <nav className="site-header__nav" aria-label="판매자 센터 메뉴">
           {sellerMenu.map(({ label, pathname }) => (

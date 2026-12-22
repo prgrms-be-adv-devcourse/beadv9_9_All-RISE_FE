@@ -332,8 +332,11 @@
   margin-bottom: 4px;
   place-items: center;
   border-radius: 50%;
-  background: var(--payment-tint);
-  color: var(--zari-navy);
+}
+
+.payment-complete__check {
+  background: #d7ece0;
+  color: #236241;
 }
 
 .payment-complete__performances,
