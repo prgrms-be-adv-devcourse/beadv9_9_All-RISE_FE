@@ -190,6 +190,7 @@
 }
 
 .exchange-preview__advance {
+  position: relative;
   align-self: flex-end;
   min-height: max(32px, 7cqw);
   margin-top: auto;
@@ -203,6 +204,118 @@
 
 .exchange-preview__advance:hover {
   background: #344687;
+}
+
+.exchange-preview__advance:active {
+  transform: translateY(2px) scale(.94);
+  background-color: #17193c;
+  box-shadow: inset 0 2px 4px #0005;
+}
+
+.exchange-preview__advance:has(> .exchange-preview__click-cue[data-clicking]) {
+  animation-name: exchange-preview-button-press;
+  animation-timing-function: ease-out;
+}
+
+.exchange-preview__click-cue {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: 50%;
+  inset-inline-start: 64%;
+  width: clamp(18px, 4cqw, 24px);
+  aspect-ratio: 1;
+  opacity: 0;
+  pointer-events: none;
+  transform-origin: 17% 9%;
+}
+
+.exchange-preview__click-cue svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 1px 2px #0c143d66);
+}
+
+.exchange-preview__click-cue::before {
+  position: absolute;
+  inset-block-start: 9%;
+  inset-inline-start: 17%;
+  width: 16px;
+  height: 16px;
+  margin: -8px;
+  border: 2px solid var(--zari-gold);
+  border-radius: 50%;
+  opacity: 0;
+  content: '';
+}
+
+.exchange-preview__click-cue[data-clicking] {
+  animation-duration: inherit;
+  animation-name: exchange-preview-cursor-click;
+  animation-timing-function: ease-out;
+  animation-fill-mode: both;
+}
+
+.exchange-preview__click-cue[data-clicking]::before {
+  animation: exchange-preview-click-ring ease-out both;
+  animation-duration: inherit;
+}
+
+@keyframes exchange-preview-cursor-click {
+  0% {
+    opacity: 0;
+    transform: translate(12px, 10px);
+  }
+
+  28%, 61% {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+
+  72% {
+    transform: scale(.84);
+  }
+
+  84% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(1);
+  }
+}
+
+@keyframes exchange-preview-button-press {
+  0%, 65%, 91%, 100% {
+    transform: none;
+    background-color: var(--zari-navy);
+    box-shadow: none;
+  }
+
+  72%, 79% {
+    transform: translateY(2px) scale(.94);
+    background-color: #17193c;
+    box-shadow: inset 0 2px 4px #0005;
+  }
+}
+
+@keyframes exchange-preview-click-ring {
+  0%, 65% {
+    opacity: 0;
+    transform: scale(.35);
+  }
+
+  73% {
+    opacity: 1;
+    transform: scale(.55);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(1.35);
+  }
 }
 
 .exchange-preview__seats {
@@ -267,7 +380,24 @@
 }
 
 .exchange-preview__timeline button[aria-pressed='true']::before {
-  background: #635cd9;
+  background: #c7c4f3;
+}
+
+.exchange-preview__timeline button[data-playing]::before {
+  background-image: linear-gradient(#635cd9, #635cd9);
+  background-repeat: no-repeat;
+  animation: exchange-preview-step-progress linear both;
+  animation-duration: inherit;
+}
+
+@keyframes exchange-preview-step-progress {
+  from {
+    background-size: 0% 100%;
+  }
+
+  to {
+    background-size: 100% 100%;
+  }
 }
 
 .exchange-preview__pause {
@@ -326,7 +456,12 @@
     transition: none;
   }
 
-  .exchange-preview__pause {
+  .exchange-preview__pause,
+  .exchange-preview__click-cue {
     display: none;
+  }
+
+  .exchange-preview__advance:active {
+    transform: none;
   }
 }

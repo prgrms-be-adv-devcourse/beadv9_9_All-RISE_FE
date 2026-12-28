@@ -1,5 +1,6 @@
 import { useLayoutEffect } from 'react'
-import type { PropsWithChildren } from 'react'
+import type { PropsWithChildren, ReactNode } from 'react'
+import { Link, useLocation } from 'react-router'
 import { adminDashboardPreview, adminDashboardSectionIds } from './adminDashboardPreview'
 import './AdminHomePage.css'
 
@@ -11,14 +12,16 @@ type DashboardPanelProps = PropsWithChildren<{
   id?: string
   title: string
   caption?: string
+  headerDetail?: ReactNode
 }>
 
-function DashboardPanel({ id, title, caption, children }: DashboardPanelProps) {
+function DashboardPanel({ id, title, caption, headerDetail, children }: DashboardPanelProps) {
   return (
     <section className="admin-panel" id={id} aria-label={title} tabIndex={id ? -1 : undefined}>
       <header className="admin-panel__header">
         <h2>{title}</h2>
         {caption && <p>{caption}</p>}
+        {headerDetail}
       </header>
       {children}
     </section>
@@ -26,12 +29,20 @@ function DashboardPanel({ id, title, caption, children }: DashboardPanelProps) {
 }
 
 export default function AdminHomePage() {
+  const location = useLocation()
+
   useLayoutEffect(() => {
     const previousTitle = document.title
     document.title = '대시보드 · 관리자 콘솔 | Zari'
-    window.scrollTo({ top: 0, behavior: 'instant' })
+    const section = location.hash ? document.getElementById(location.hash.slice(1)) : null
+    if (section) {
+      section.scrollIntoView({ behavior: 'instant' })
+      section.focus({ preventScroll: true })
+    } else {
+      window.scrollTo({ top: 0, behavior: 'instant' })
+    }
     return () => { document.title = previousTitle }
-  }, [])
+  }, [location])
 
   return (
     <div className="admin-dashboard">
@@ -51,7 +62,15 @@ export default function AdminHomePage() {
       </dl>
 
       <div className="admin-dashboard__charts">
-        <DashboardPanel title="예매 추이" caption="최근 7일 · 좌석 수">
+        <DashboardPanel
+          title="예매 추이"
+          caption="최근 7일 · 좌석 수"
+          headerDetail={
+            <div className="admin-booking-period" aria-hidden="true">
+              <span>오늘</span><strong>7일</strong><span>30일</span>
+            </div>
+          }
+        >
           <ul className="admin-booking-chart">
             {bookings.map(({ date, count }) => (
               <li key={date}>
@@ -110,7 +129,12 @@ export default function AdminHomePage() {
       </div>
 
       <div className="admin-dashboard__activity">
-        <DashboardPanel id={adminDashboardSectionIds.signups} title="최근 가입 회원" caption="오늘 126명">
+        <DashboardPanel
+          id={adminDashboardSectionIds.signups}
+          title="최근 가입 회원"
+          caption="오늘 126명"
+          headerDetail={<Link className="admin-panel__view-all" to="/admin/members">전체 보기 →</Link>}
+        >
           <table className="admin-table" aria-label="최근 가입 회원">
             <thead><tr><th>이름</th><th>이메일</th><th>권한</th><th>가입</th></tr></thead>
             <tbody>
@@ -143,6 +167,11 @@ export default function AdminHomePage() {
           </table>
         </DashboardPanel>
       </div>
+
+      <aside className="admin-dashboard__widget-note" aria-label="위젯 추가 안내">
+        <strong>위젯 추가</strong>
+        <p>대시보드는 카드 단위로 구성되어 있어요. 환불 추이, 회원 등급 분포, 공지 노출 현황(파이널) 같은 기능을 카드로 추가할 수 있어요.</p>
+      </aside>
     </div>
   )
 }

@@ -56,3 +56,12 @@ export const winterLiveSellerSessions = [
   { id: 'winter-live-2', label: '2회차 · 01.21 (목) 19:30', soldSeats: 263 },
   { id: 'winter-live-3', label: '3회차 · 01.22 (금) 18:00', soldSeats: 41 },
 ]
+
+type ReviewedSellerPerformance = Pick<SellerPerformance, 'id' | 'title' | 'status'>
+
+export const reviewedSellerPerformances: Partial<Record<string, readonly ReviewedSellerPerformance[]>> = {
+  'dream-art': [
+    { id: 'dream-art-live', title: '드림 아트 라이브', status: 'available' },
+    { id: 'dream-jazz-night', title: '드림 재즈 나이트', status: 'ended' },
+  ],
+}

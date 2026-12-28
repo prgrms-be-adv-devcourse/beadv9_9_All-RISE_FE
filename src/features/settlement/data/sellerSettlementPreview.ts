@@ -43,3 +43,17 @@ export const sellerSettlementExamples: SellerSettlement[] = [
     status: 'paid',
   },
 ]
+
+type ReviewedSellerSettlement = Pick<SellerSettlement, 'id' | 'title' | 'month' | 'status'> & { payoutAmount: number }
+
+export const reviewedSellerSettlements: Partial<Record<string, readonly ReviewedSellerSettlement[]>> = {
+  'dream-art': [
+    {
+      id: 'dream-jazz-december',
+      title: '드림 재즈 나이트',
+      month: '2026년 12월',
+      status: 'paid',
+      payoutAmount: 7_695_000,
+    },
+  ],
+}

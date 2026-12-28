@@ -1,4 +1,5 @@
 import { useId, useRef, useState } from 'react'
+import { Link } from 'react-router'
 import { adminDashboardPreview, adminDashboardSectionIds } from './adminDashboardPreview'
 import './AdminSearch.css'
 
@@ -116,16 +117,16 @@ export default function AdminSearch() {
             <ul className="admin-search__list">
               {results.map(({ key, category, label, detail, section }, index) => (
                 <li key={`${category}-${key}`}>
-                  <a
+                  <Link
                     ref={index === 0 ? firstResult : undefined}
                     className="admin-search__result"
-                    href={`#${section}`}
+                    to={{ pathname: '/admin', hash: `#${section}` }}
                     onClick={() => setOpen(false)}
                   >
                     <span className="admin-search__category">{category}</span>
                     <span className="admin-search__result-detail"><strong>{label}</strong><span>{detail}</span></span>
                     <span className="admin-search__result-arrow" aria-hidden="true">›</span>
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>

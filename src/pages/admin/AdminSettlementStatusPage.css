@@ -1,0 +1,480 @@
+.admin-settlement-status,
+.admin-settlement-status__content,
+.admin-settlement-status__panels {
+  display: grid;
+  min-inline-size: 0;
+  gap: 14px;
+}
+
+.admin-settlement-status {
+  container: admin-settlement-status / inline-size;
+}
+
+.admin-settlement-status__heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+
+.admin-settlement-status__heading h1 {
+  color: var(--zari-navy);
+  font-size: clamp(23px, 3vw, 28px);
+  font-weight: 800;
+}
+
+.admin-settlement-status__heading p {
+  color: var(--zari-muted);
+  font-size: 13px;
+}
+
+.admin-settlement-status__run-link {
+  display: inline-flex;
+  min-block-size: 32px;
+  align-items: center;
+  padding: 4px 10px;
+  border: 1px solid var(--zari-line);
+  border-radius: 7px;
+  background: #fff;
+  color: var(--zari-navy);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.admin-settlement-status__run-link:hover {
+  border-color: #b5bfdd;
+}
+
+.admin-settlement-status__metric,
+.admin-settlement-status__filters,
+.admin-settlement-status__panel {
+  min-inline-size: 0;
+  border: 1px solid var(--zari-line);
+  border-radius: 10px;
+  background: #fff;
+}
+
+.admin-settlement-status__metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+}
+
+.admin-settlement-status__metric {
+  padding: 8px 12px;
+  color: var(--zari-muted);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.admin-settlement-status__metric dd {
+  margin: 0;
+}
+
+.admin-settlement-status__metric dt + dd {
+  color: var(--zari-navy);
+  font-size: 20px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.admin-settlement-status__metric dd[data-tone='paid'] {
+  color: #245940;
+}
+
+.admin-settlement-status__metric dd[data-tone='pending'] {
+  color: #7b5116;
+}
+
+.admin-settlement-status__metric dd[data-tone='failed'] {
+  color: #a23643;
+}
+
+.admin-settlement-status__filters,
+.admin-settlement-status__select,
+.admin-settlement-status__states {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.admin-settlement-status__filters {
+  gap: 6px 8px;
+  padding: 8px 12px;
+}
+
+.admin-settlement-status__select {
+  gap: 6px;
+  color: var(--zari-muted);
+  font-size: 12px;
+}
+
+.admin-settlement-status__select select {
+  min-inline-size: 94px;
+  min-block-size: 32px;
+  padding: 3px 8px;
+  border: 1px solid #d6dae5;
+  border-radius: 7px;
+  background: #fff;
+  color: var(--zari-ink);
+  font: inherit;
+}
+
+.admin-settlement-status__states {
+  min-inline-size: 0;
+  gap: 4px;
+  padding-inline-start: 6px;
+}
+
+.admin-settlement-status__filters .admin-settlement-status__status-filter {
+  display: inline-flex;
+  min-block-size: 26px;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  border: 1px solid var(--zari-line);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--zari-navy);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.admin-settlement-status__status-filter span {
+  display: inline-grid;
+  min-inline-size: 14px;
+  aspect-ratio: 1;
+  padding-inline: 1px;
+  place-items: center;
+  border-radius: 50%;
+  background: #eff1f7;
+  color: var(--zari-navy);
+  font-size: 10px;
+  line-height: 1;
+}
+
+.admin-settlement-status__status-filter:not([aria-pressed='true']):hover {
+  border-color: #b5bfdd;
+  background: #f6f7fb;
+}
+
+.admin-settlement-status__status-filter[aria-pressed='true'] {
+  border-color: var(--zari-navy);
+  background: var(--zari-navy);
+  color: #fff;
+}
+
+.admin-settlement-status__status-filter[aria-pressed='true'] span {
+  background: rgb(255 255 255 / 16%);
+  color: inherit;
+}
+
+.admin-settlement-status :is(a, button, select):focus-visible {
+  outline: 2px solid #7769db;
+  outline-offset: 2px;
+}
+
+.admin-settlement-status__panel {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.admin-settlement-status__panel > h2 {
+  flex: none;
+  padding: 10px 14px;
+  color: var(--zari-navy);
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.admin-settlement-status__panel > .admin-pagination {
+  flex: none;
+  margin-block-start: auto;
+}
+
+.admin-settlement-status__table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.admin-settlement-status__table :is(th, td) {
+  padding: 8px 10px;
+  overflow-wrap: anywhere;
+  text-align: start;
+}
+
+.admin-settlement-status__table thead {
+  border-block: 1px solid var(--zari-line);
+  background: #f7f8fb;
+  color: var(--zari-muted);
+}
+
+.admin-settlement-status__table tbody th,
+.admin-settlement-status__table strong {
+  color: var(--zari-navy);
+  font-weight: 750;
+}
+
+.admin-settlement-status__table tbody tr + tr {
+  border-block-start: 1px solid var(--zari-line);
+}
+
+.admin-settlement-status__table time {
+  white-space: nowrap;
+}
+
+.admin-settlement-status__mobile-label {
+  display: none;
+}
+
+.admin-settlement-status__badge {
+  display: inline-block;
+  padding: 2px 6px;
+  border-radius: 5px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.admin-settlement-status__badge[data-tone='paid'] {
+  background: #e6f2ed;
+  color: #245940;
+}
+
+.admin-settlement-status__badge[data-tone='pending'] {
+  background: #f7efd6;
+  color: #7b5116;
+}
+
+.admin-settlement-status__badge[data-tone='failed'] {
+  background: #fcebed;
+  color: #a23643;
+}
+
+.admin-settlement-status__reason-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.admin-settlement-status__reason-hint {
+  color: var(--zari-muted);
+  font-size: 11px;
+  line-height: 1.3;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.admin-settlement-status__reason-trigger:hover .admin-settlement-status__reason-hint {
+  color: var(--zari-navy);
+}
+
+.admin-settlement-status__reason-popover {
+  position: fixed;
+  inset: auto 12px 12px auto;
+  inline-size: min(272px, calc(100vw - 24px));
+  max-block-size: min(180px, calc(100dvh - 24px));
+  margin: 0;
+  padding: 8px 11px 11px;
+  overflow: auto;
+  border: 1px solid #efd3d7;
+  border-radius: 8px;
+  background: #fff4f4;
+  box-shadow: 0 4px 12px rgb(27 36 60 / 12%);
+  color: var(--zari-muted);
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.admin-settlement-status__reason-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.admin-settlement-status__reason-heading strong {
+  color: #8b3540;
+}
+
+.admin-settlement-status__reason-heading button {
+  flex: none;
+  inline-size: 24px;
+  block-size: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--zari-muted);
+  font-size: 17px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.admin-settlement-status__failure-message {
+  margin-block-start: 2px;
+  color: var(--zari-ink);
+}
+
+.admin-settlement-status__retry-guide {
+  margin-block-start: 4px;
+}
+
+.admin-settlement-status__retry-guide a {
+  color: var(--zari-navy);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+@supports (position-area: block-end span-inline-end) {
+  .admin-settlement-status__reason-popover {
+    inset: auto;
+    position-area: block-end span-inline-end;
+    position-try-fallbacks: flip-inline, flip-block, flip-block flip-inline;
+    margin-block: 4px;
+  }
+
+  @media (max-width: 420px) {
+    .admin-settlement-status__reason-popover {
+      position-area: block-end span-all;
+      position-try-fallbacks: flip-block;
+      justify-self: anchor-center;
+      margin-inline: 8px;
+    }
+  }
+}
+
+.admin-settlement-status__empty {
+  padding: 16px 14px;
+  border-block-start: 1px solid var(--zari-line);
+  color: var(--zari-muted);
+  font-size: 12px;
+  text-align: center;
+}
+
+@container admin-workspace-main (min-width: 980px) {
+  .admin-settlement-status__content {
+    grid-template-rows: auto auto minmax(170px, 1fr);
+  }
+
+  .admin-settlement-status__panels {
+    grid-template-columns: minmax(0, 2.8fr) minmax(300px, 1fr);
+    min-block-size: 0;
+  }
+
+  .admin-settlement-status__table-body {
+    min-block-size: 0;
+    overflow: auto;
+  }
+}
+
+@container admin-settlement-status (min-width: 780px) {
+  .admin-settlement-status__table [data-numeric] {
+    text-align: end;
+    white-space: nowrap;
+  }
+}
+
+@container admin-settlement-status (min-width: 780px) and (max-width: 1140px) {
+  .admin-settlement-status__table :is(th, td) {
+    padding-inline: 7px;
+  }
+
+  .admin-settlement-status__reason-trigger {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+  }
+}
+
+@media (min-width: 1100px) and (max-height: 880px) {
+  .admin-settlement-status__content {
+    gap: 8px;
+  }
+
+  .admin-settlement-status__metric {
+    padding-block: 6px;
+  }
+
+  .admin-settlement-status__panel > h2 {
+    padding-block: 8px;
+  }
+
+  .admin-settlement-status__table :is(th, td) {
+    padding-block: 5px;
+  }
+}
+
+@container admin-settlement-status (max-width: 779.98px) {
+  .admin-settlement-status__table-body {
+    padding: 0 10px 8px;
+  }
+
+  .admin-settlement-status__table,
+  .admin-settlement-status__table tbody {
+    display: grid;
+    gap: 8px;
+  }
+
+  .admin-settlement-status__table thead {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .admin-settlement-status__table tbody tr {
+    display: grid;
+    gap: 2px;
+    padding: 8px 10px;
+    border: 1px solid var(--zari-line);
+    border-radius: 8px;
+  }
+
+  .admin-settlement-status__table tbody :is(th, td) {
+    min-inline-size: 0;
+    padding: 3px 0;
+  }
+
+  .admin-settlement-status__table tbody td {
+    display: grid;
+    grid-template-columns: minmax(62px, 26%) minmax(0, 1fr);
+    align-items: start;
+    gap: 8px;
+  }
+
+  .admin-settlement-status__mobile-label {
+    display: block;
+    color: var(--zari-muted);
+  }
+}
+
+@container admin-settlement-status (max-width: 599.98px) {
+  .admin-settlement-status__metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .admin-settlement-status__metric {
+    padding-inline: 9px;
+  }
+
+  .admin-settlement-status__metric dt + dd {
+    font-size: clamp(15px, 5cqi, 17px);
+  }
+}

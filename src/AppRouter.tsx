@@ -1,6 +1,15 @@
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router'
 import AdminLayout from '@/components/layout/AdminLayout'
+import AdminCompensationPage from '@/pages/admin/AdminCompensationPage'
+import AdminExchangesPage from '@/pages/admin/AdminExchangesPage'
 import AdminHomePage from '@/pages/admin/AdminHomePage'
+import AdminMembersPage from '@/pages/admin/AdminMembersPage'
+import AdminOrdersPage from '@/pages/admin/AdminOrdersPage'
+import AdminSellersPage from '@/pages/admin/AdminSellersPage'
+import AdminSettlementRunPage from '@/pages/admin/AdminSettlementRunPage'
+import AdminSettlementStatusPage from '@/pages/admin/AdminSettlementStatusPage'
+import AdminShowsPage from '@/pages/admin/AdminShowsPage'
+import AdminWalletPage from '@/pages/admin/AdminWalletPage'
 import CartPage from '@/features/order/pages/CartPage'
 import OrdersPage from '@/features/order/pages/OrdersPage'
 import CheckoutPage from '@/features/payment/pages/CheckoutPage'
@@ -66,6 +75,15 @@ export default function AppRouter() {
         {demoPreviewEnabled && (
           <Route path="admin" element={<AdminLayout />}>
             <Route index element={<AdminHomePage />} />
+            <Route path="members" element={<AdminMembersPage />} />
+            <Route path="sellers" element={<AdminSellersPage />} />
+            <Route path="performances" element={<AdminShowsPage />} />
+            <Route path="orders" element={<AdminOrdersPage />} />
+            <Route path="compensation" element={<AdminCompensationPage />} />
+            <Route path="exchanges" element={<AdminExchangesPage />} />
+            <Route path="wallet" element={<AdminWalletPage />} />
+            <Route path="settlements" element={<AdminSettlementStatusPage />} />
+            <Route path="settlements/run" element={<AdminSettlementRunPage />} />
           </Route>
         )}
         <Route path="*" element={<NotFoundPage />} />

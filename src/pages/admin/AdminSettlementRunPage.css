@@ -1,0 +1,352 @@
+.admin-settlement-run,
+.admin-settlement-run__content {
+  display: grid;
+  min-inline-size: 0;
+  gap: 14px;
+}
+
+.admin-settlement-run {
+  container: admin-settlement-run / inline-size;
+}
+
+.admin-settlement-run__heading h1 {
+  color: var(--zari-navy);
+  font-size: clamp(23px, 3vw, 28px);
+  font-weight: 800;
+}
+
+.admin-settlement-run__heading p {
+  color: var(--zari-muted);
+  font-size: 13px;
+}
+
+.admin-settlement-run__batch,
+.admin-settlement-run__panel {
+  min-inline-size: 0;
+  border: 1px solid var(--zari-line);
+  border-radius: 10px;
+  background: #fff;
+}
+
+.admin-settlement-run__batch {
+  --settlement-control-height: 46px;
+
+  display: grid;
+  gap: 12px;
+  padding: 22px 14px;
+}
+
+.admin-settlement-run__options {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 10px 14px;
+}
+
+.admin-settlement-run__options > p {
+  display: flex;
+  min-block-size: var(--settlement-control-height);
+  align-items: center;
+  color: var(--zari-muted);
+  font-size: 13px;
+}
+
+.admin-settlement-run__month {
+  display: grid;
+  gap: 4px;
+  color: var(--zari-ink);
+  font-size: 13px;
+}
+
+.admin-settlement-run__month select {
+  inline-size: 100%;
+  min-inline-size: 0;
+  min-block-size: var(--settlement-control-height);
+  padding: 4px 12px;
+  border: 1px solid var(--zari-line);
+  border-radius: 9px;
+  background: #fff;
+  color: var(--zari-ink);
+  font-size: 14px;
+}
+
+.admin-settlement-run .admin-settlement-run__button {
+  min-block-size: 32px;
+  padding: 4px 10px;
+  border: 1px solid var(--zari-line);
+  border-radius: 7px;
+  background: #fff;
+  color: var(--zari-navy);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.admin-settlement-run .admin-settlement-run__button[data-primary='true'] {
+  border-color: var(--zari-navy);
+  background: var(--zari-navy);
+  color: #fff;
+}
+
+.admin-settlement-run .admin-settlement-run__button:disabled {
+  opacity: .55;
+  cursor: default;
+}
+
+.admin-settlement-run .admin-settlement-run__button:not(:disabled):hover {
+  filter: brightness(.95);
+}
+
+.admin-settlement-run .admin-settlement-run__button:focus-visible,
+.admin-settlement-run__month select:focus-visible {
+  outline: 2px solid #7769db;
+  outline-offset: 2px;
+}
+
+.admin-settlement-run .admin-settlement-run__run {
+  min-block-size: var(--settlement-control-height);
+  padding-inline: 22px;
+  font-size: 14px;
+}
+
+.admin-settlement-run__metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+}
+
+.admin-settlement-run__metrics > div {
+  min-inline-size: 0;
+  padding: 10px 13px;
+  border-radius: 7px;
+  background: #f4f5f8;
+  color: var(--zari-muted);
+  font-size: 12px;
+}
+
+.admin-settlement-run__metrics dd {
+  margin: 0;
+  color: var(--zari-ink);
+  font-size: 20px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.admin-settlement-run__panel {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.admin-settlement-run__panel-heading {
+  display: flex;
+  flex: none;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  padding: 10px 14px;
+}
+
+.admin-settlement-run__panel-heading h2 {
+  color: var(--zari-navy);
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.admin-settlement-run__panel-heading p,
+.admin-settlement-run__panel-footer p,
+.admin-settlement-run__failure,
+.admin-settlement-run__action {
+  color: var(--zari-muted);
+  font-size: 12px;
+}
+
+.admin-settlement-run__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.admin-settlement-run__table :is(th, td) {
+  padding: 8px 12px;
+  overflow-wrap: anywhere;
+  text-align: start;
+}
+
+.admin-settlement-run__table thead {
+  border-block: 1px solid var(--zari-line);
+  background: #f7f8fb;
+  color: var(--zari-muted);
+}
+
+.admin-settlement-run__table tbody th {
+  color: var(--zari-navy);
+  font-weight: 750;
+}
+
+.admin-settlement-run__table tbody tr + tr {
+  border-top: 1px solid var(--zari-line);
+}
+
+.admin-settlement-run__mobile-label {
+  display: none;
+}
+
+.admin-settlement-run__badge {
+  display: inline-block;
+  justify-self: start;
+  padding: 2px 6px;
+  border-radius: 5px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.admin-settlement-run__badge[data-status='pending'] {
+  background: #f7efd6;
+  color: #7b5116;
+}
+
+.admin-settlement-run__badge[data-status='paid'] {
+  background: #e6f2ed;
+  color: #245940;
+}
+
+.admin-settlement-run__badge[data-status='failed'] {
+  background: #fcebed;
+  color: #a23643;
+}
+
+.admin-settlement-run__panel-footer {
+  flex: none;
+  margin-block-start: auto;
+}
+
+.admin-settlement-run__panel-footer > p {
+  padding: 8px 14px;
+}
+
+@container admin-workspace-main (min-width: 980px) {
+  .admin-settlement-run__content {
+    grid-template-rows: auto minmax(170px, 1fr);
+  }
+
+  .admin-settlement-run__table-body {
+    min-block-size: 0;
+    overflow: auto;
+  }
+}
+
+@container admin-settlement-run (min-width: 780px) {
+  .admin-settlement-run__table th:nth-child(3),
+  .admin-settlement-run__table .admin-settlement-run__amount {
+    text-align: end;
+  }
+
+  .admin-settlement-run__failure {
+    inline-size: 18%;
+  }
+
+  .admin-settlement-run__action {
+    inline-size: 16%;
+  }
+}
+
+@media (min-width: 1100px) and (max-height: 790px) {
+  .admin-settlement-run__batch {
+    --settlement-control-height: 38px;
+
+    gap: 6px;
+    padding-block: 6px;
+  }
+
+  .admin-settlement-run__metrics > div {
+    padding-block: 6px;
+  }
+}
+
+@media (min-width: 1100px) and (max-height: 740px) {
+  .admin-settlement-run__table :is(th, td) {
+    padding-block: 6px;
+  }
+}
+
+@container admin-settlement-run (max-width: 779.98px) {
+  .admin-settlement-run__table-body {
+    padding: 0 10px 8px;
+  }
+
+  .admin-settlement-run__table,
+  .admin-settlement-run__table tbody {
+    display: grid;
+    gap: 8px;
+  }
+
+  .admin-settlement-run__table thead,
+  .admin-settlement-run__table td[data-empty] {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .admin-settlement-run__table tbody tr {
+    display: grid;
+    gap: 2px;
+    padding: 7px 10px;
+    border: 1px solid var(--zari-line);
+    border-radius: 8px;
+  }
+
+  .admin-settlement-run__table tbody :is(th, td) {
+    min-inline-size: 0;
+    padding: 3px 0;
+  }
+
+  .admin-settlement-run__table tbody td {
+    display: grid;
+    grid-template-columns: minmax(66px, 25%) minmax(0, 1fr);
+    align-items: start;
+    gap: 8px;
+  }
+
+  .admin-settlement-run__action > button {
+    justify-self: start;
+  }
+
+  .admin-settlement-run__mobile-label {
+    display: block;
+    color: var(--zari-muted);
+  }
+}
+
+@container admin-settlement-run (max-width: 599.98px) {
+  .admin-settlement-run__batch {
+    padding: 14px 12px;
+  }
+
+  .admin-settlement-run__options {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .admin-settlement-run__options > p {
+    min-block-size: 0;
+  }
+
+  .admin-settlement-run__metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .admin-settlement-run__metrics > div {
+    padding-inline: 10px;
+  }
+
+  .admin-settlement-run__metrics dd {
+    font-size: clamp(15px, 5cqi, 17px);
+  }
+}
