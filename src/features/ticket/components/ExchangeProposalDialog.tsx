@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 import type { ExchangeListing, ExchangeSession } from '../data/exchangePreview'
+import { exchangeStatuses } from '../data/exchangeStatuses'
 import type { ExchangeTicketOption } from '../hooks/useExchangePreview'
 
 type ExchangeProposalDialogProps = {
@@ -12,7 +13,7 @@ type ExchangeProposalDialogProps = {
 
 const ticketStatusLabels: Record<ExchangeTicketOption['status'], string> = {
   available: '유효',
-  listed: '교환 대기',
+  listed: exchangeStatuses.open.label,
   offered: '제안 중',
 }
 
@@ -77,7 +78,7 @@ export default function ExchangeProposalDialog({ listing, session, tickets, onCl
                 <strong>{entry.seat} · {entry.grade}</strong>
                 <small>{entry.ticketNumber}</small>
               </span>
-              <span className="exchange-badge" data-tone={entry.status === 'available' ? undefined : 'warning'}>
+              <span className="exchange-badge" data-status-tone={entry.status === 'available' ? 'success' : exchangeStatuses.open.tone}>
                 {ticketStatusLabels[entry.status]}
               </span>
             </label>

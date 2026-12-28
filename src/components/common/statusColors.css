@@ -1,0 +1,62 @@
+:root {
+  --status-info-bg: #eaf0fb;
+  --status-info-ink: #354d80;
+  --status-success-bg: #e6f2ed;
+  --status-success-ink: #245940;
+  --status-warning-bg: #fff1d2;
+  --status-warning-ink: #7b5116;
+  --status-danger-bg: #fcebed;
+  --status-danger-ink: #a23643;
+  --status-neutral-bg: #edf0f5;
+  --status-neutral-ink: #495269;
+  --status-sold-out-bg: #f5e8f3;
+  --status-sold-out-ink: #78265e;
+  --status-payout-pending-bg: #f7efd6;
+  --status-payout-pending-ink: #7b5116;
+  --status-review-pending-bg: #fff2d4;
+  --status-review-pending-ink: #805115;
+  --status-review-approved-bg: #e5f1e9;
+  --status-review-approved-ink: #285e41;
+  --status-review-rejected-bg: #fcecee;
+  --status-review-rejected-ink: #99343e;
+}
+
+[data-status-tone='info'] {
+  --status-bg: var(--status-info-bg);
+  --status-ink: var(--status-info-ink);
+}
+
+[data-status-tone='success'] {
+  --status-bg: var(--status-success-bg);
+  --status-ink: var(--status-success-ink);
+}
+
+[data-status-tone='warning'] {
+  --status-bg: var(--status-warning-bg);
+  --status-ink: var(--status-warning-ink);
+}
+
+[data-status-tone='danger'] {
+  --status-bg: var(--status-danger-bg);
+  --status-ink: var(--status-danger-ink);
+}
+
+[data-status-tone='neutral'] {
+  --status-bg: var(--status-neutral-bg);
+  --status-ink: var(--status-neutral-ink);
+}
+
+[data-status-tone='sold-out'] {
+  --status-bg: var(--status-sold-out-bg);
+  --status-ink: var(--status-sold-out-ink);
+}
+
+[data-status-tone='payout-pending'] {
+  --status-bg: var(--status-payout-pending-bg);
+  --status-ink: var(--status-payout-pending-ink);
+}
+
+.status-colors {
+  background-color: var(--status-bg);
+  color: var(--status-ink);
+}

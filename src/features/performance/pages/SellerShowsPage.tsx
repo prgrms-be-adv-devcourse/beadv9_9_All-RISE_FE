@@ -4,14 +4,8 @@ import { SellerDataTable, SellerMetrics } from '@/components/layout/SellerDashbo
 import SellerPageLayout from '@/components/layout/SellerPageLayout'
 import { nextSellerSettlement } from '@/features/settlement/data/sellerSettlementPreview'
 import { winterLiveSellerSessions } from '../data/sellerPerformancePreview'
-import type { SellerPerformance } from '../data/sellerPerformancePreview'
+import { getPerformanceDisplayStatus, performanceStatuses } from '../data/performanceStatuses'
 import './SellerShowsPage.css'
-
-const performanceStatus = {
-  available: { label: '예매 중', tone: 'info' },
-  upcoming: { label: '예매 예정', tone: undefined },
-  ended: { label: '공연 종료', tone: 'neutral' },
-} satisfies Record<SellerPerformance['status'], { label: string; tone?: string }>
 
 export default function SellerShowsPage() {
   const { sellerPerformances } = useOutletContext<SiteRouteContext>()
@@ -63,8 +57,8 @@ export default function SellerShowsPage() {
           {
             label: '상태',
             render: (performance) => {
-              const status = performanceStatus[performance.status]
-              return <span className="seller-status" data-tone={status.tone}>{status.label}</span>
+              const status = performanceStatuses[getPerformanceDisplayStatus(performance.status, performance)]
+              return <span className="seller-status status-colors" data-status-tone={status.tone}>{status.label}</span>
             },
           },
         ]}

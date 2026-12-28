@@ -5,6 +5,7 @@ import { useToast } from '@/components/common/useToast'
 import ExchangeListingForm from '../components/ExchangeListingForm'
 import ExchangeProposalDialog from '../components/ExchangeProposalDialog'
 import { exchangeListings, exchangeSessions, getExchangeSession } from '../data/exchangePreview'
+import { exchangeStatuses } from '../data/exchangeStatuses'
 import './ExchangePage.css'
 
 export default function ExchangeBoardPage() {
@@ -112,7 +113,7 @@ export default function ExchangeBoardPage() {
             내 티켓과 같은 등급만 {account && ownedGrades.size > 0 && `(${[...ownedGrades].join(', ')})`}
           </label>
           <div className="exchange-toolbar__summary">
-            <span className="exchange-badge" data-tone={closed ? 'danger' : 'warning'} role="status">
+            <span className="exchange-badge" data-status-tone={closed ? exchangeStatuses.expired.tone : 'warning'} role="status">
               {closed ? '교환 마감됨' : '교환 마감'} · {session.deadlineLabel}
             </span>
             <span className="exchange-help">교환 글 {listings.length}개</span>
@@ -137,7 +138,9 @@ export default function ExchangeBoardPage() {
                       <p className="exchange-help">{listing.postedLabel} · 제안 {proposalCount}</p>
                     </div>
                     {closed ? (
-                      <span className="exchange-badge" data-tone="muted">만료</span>
+                      <span className="exchange-badge" data-status-tone={exchangeStatuses.expired.tone}>
+                        {exchangeStatuses.expired.label}
+                      </span>
                     ) : !account || matchingGrade ? (
                       <button className="exchange-button exchange-button--primary" type="button" onClick={() => openProposal(listing.id)}>
                         내 티켓으로 제안

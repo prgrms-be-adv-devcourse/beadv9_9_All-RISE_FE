@@ -1,6 +1,7 @@
 import { useId, useLayoutEffect, useState, useSyncExternalStore } from 'react'
 import type { PropsWithChildren } from 'react'
 import { Link, useOutletContext } from 'react-router'
+import { payoutStatuses, settlementStatuses } from '@/features/settlement/data/settlementStatuses'
 import AdminPagination from './AdminPagination'
 import { archivedSettlementStatements, summarizeSettlementsBySeller } from './adminSettlementStatusPreview'
 import type { AdminSettlementRunPreview, SettlementStatement } from './useAdminSettlementRunPreview'
@@ -16,11 +17,10 @@ const sellerColumns = [
 ]
 const statusFilters = [
   { value: 'all', label: '전체' },
-  { value: 'pending', label: '정산 대기' },
-  { value: 'settled', label: '정산 완료' },
-  { value: 'failed', label: '지급 실패' },
+  { value: 'pending', label: settlementStatuses.pending.label },
+  { value: 'settled', label: settlementStatuses.settled.label },
+  { value: 'failed', label: payoutStatuses.failed.label },
 ] as const
-const payoutLabels = { pending: '지급 대기', paid: '지급 완료', failed: '지급 실패' }
 const compactQuery = '(max-width: 760px), (min-width: 1100px) and (max-height: 790px)'
 const regularStatementPageSize = 5
 const sellerPageSize = 3
@@ -102,8 +102,8 @@ function SettlementFailureReason({ performance, reason }: { performance: string;
         type="button"
         popoverTarget={popoverId}
       >
-        <span className="admin-settlement-status__badge" data-tone="failed" style={{ anchorName: badgeAnchor }}>
-          {payoutLabels.failed}
+        <span className="admin-settlement-status__badge status-colors" data-status-tone={payoutStatuses.failed.tone} style={{ anchorName: badgeAnchor }}>
+          {payoutStatuses.failed.label}
         </span>
         <span className="admin-settlement-status__reason-hint">사유 보기</span>
       </button>
@@ -241,15 +241,17 @@ export default function AdminSettlementStatusPage() {
                       <SettlementCell label="수수료" numeric>{amountLabel(fee)}</SettlementCell>
                       <SettlementCell label="지급 금액" numeric>{amountLabel(amount)}</SettlementCell>
                       <SettlementCell label="정산">
-                        <span className="admin-settlement-status__badge" data-tone={payout === 'pending' ? 'pending' : 'paid'}>
-                          {payout === 'pending' ? '정산 대기' : '정산 완료'}
+                        <span className="admin-settlement-status__badge status-colors" data-status-tone={payoutStatuses[payout].settlement.tone}>
+                          {payoutStatuses[payout].settlement.label}
                         </span>
                       </SettlementCell>
                       <SettlementCell label="지급">
                         {payout === 'failed' ? (
                           <SettlementFailureReason performance={performance} reason={failureReason} />
                         ) : (
-                          <span className="admin-settlement-status__badge" data-tone={payout}>{payoutLabels[payout]}</span>
+                          <span className="admin-settlement-status__badge status-colors" data-status-tone={payoutStatuses[payout].tone}>
+                            {payoutStatuses[payout].label}
+                          </span>
                         )}
                       </SettlementCell>
                       <SettlementCell label="지급일"><time dateTime={payoutDate}>{dateLabel(payoutDate)}</time></SettlementCell>

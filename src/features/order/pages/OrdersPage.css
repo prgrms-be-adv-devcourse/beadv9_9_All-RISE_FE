@@ -72,16 +72,9 @@
 .orders-order__badge {
   padding: 2px 8px;
   border-radius: 6px;
-  background: #edf0fa;
-  color: var(--zari-navy);
   font-size: 12px;
   font-weight: 750;
   white-space: nowrap;
-}
-
-.orders-order__badge[data-cancelled='true'] {
-  background: #eef0f4;
-  color: #525969;
 }
 
 .orders-order__action {

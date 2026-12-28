@@ -184,26 +184,9 @@
   display: inline-block;
   padding: 3px 8px;
   border-radius: 6px;
-  background: #eef0f6;
-  color: #33437a;
   font-size: 12px;
   font-weight: 750;
   white-space: nowrap;
-}
-
-.seller-status[data-tone='info'] {
-  background: #e9edfb;
-  color: var(--zari-navy);
-}
-
-.seller-status[data-tone='neutral'] {
-  background: #eef0f4;
-  color: var(--zari-muted);
-}
-
-.seller-status[data-tone='warning'] {
-  background: #fff2d2;
-  color: #80531a;
 }
 
 .seller-page .seller-panel__heading {

@@ -2,8 +2,9 @@ import { useLayoutEffect } from 'react'
 import { Link, useNavigate, useOutletContext, useParams, useSearchParams } from 'react-router'
 import type { SiteRouteContext } from '@/App'
 import PerformanceBookingPanel from '../components/PerformanceBookingPanel'
-import { homePerformances, performanceCategories, performanceStatusLabels } from '../data/homePerformances'
+import { homePerformances, performanceCategories } from '../data/homePerformances'
 import { performanceDetails } from '../data/performanceDetails'
+import { getPerformanceDisplayStatus, performanceStatuses } from '../data/performanceStatuses'
 import './PerformanceDetailPage.css'
 
 export default function PerformanceDetailPage() {
@@ -37,6 +38,7 @@ export default function PerformanceDetailPage() {
   const details = performanceDetails[performance.id]
   const upcomingPreview = import.meta.env.DEV && performance.id === 'winter-live' && searchParams.get('previewStatus') === 'upcoming'
   const status = upcomingPreview ? 'upcoming' : performance.status
+  const displayStatus = performanceStatuses[getPerformanceDisplayStatus(status, performance.seatSales)]
   const category = performanceCategories.find((entry) => entry.id === performance.category)?.label
   const sessionId = searchParams.get('session')
   const selectedSession = details?.sessions.find((session) => session.id === sessionId) ?? details?.sessions[0]
@@ -81,8 +83,8 @@ export default function PerformanceDetailPage() {
             height={400}
           />
           <div className="performance-detail__information">
-            <span className="performance-detail__status" data-status={status}>
-              {performanceStatusLabels[status]} · {category}
+            <span className="performance-detail__status status-colors" data-status-tone={displayStatus.tone}>
+              {displayStatus.label} · {category}
             </span>
             <h1 id="performance-title">{performance.title}</h1>
             <dl className="performance-detail__facts">

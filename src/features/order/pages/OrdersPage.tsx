@@ -5,6 +5,7 @@ import { useToast } from '@/components/common/useToast'
 import MyPageLayout from '@/components/layout/MyPageLayout'
 import { formatOrderDate, getOrderCancellation, getPreviewOrders } from '../data/orderPreview'
 import type { OrderCancellation, OrderPreview } from '../data/orderPreview'
+import { orderStatuses } from '../data/orderStatuses'
 import { formatCartPrice } from '../hooks/useCartPreview'
 import './OrdersPage.css'
 
@@ -13,7 +14,7 @@ const cancellationLabels: Record<OrderCancellation['status'], string> = {
   pending: '교환 대기 중',
   exchanged: '교환된 티켓 포함',
   expired: '취소 기한 지남',
-  cancelled: '취소 완료',
+  cancelled: orderStatuses.cancelled.label,
 }
 
 type OrderDetailProps = {
@@ -139,6 +140,7 @@ export default function OrdersPage() {
           const performance = tickets[0]
           const title = performanceCount > 1 ? `${performance.title} 외 ${performanceCount - 1}건` : performance.title
           const cancelled = cancellation.status === 'cancelled'
+          const status = orderStatuses[cancelled ? 'cancelled' : 'paid']
 
           return (
             <li className="my-profile__panel orders-order" key={orderNumber}>
@@ -158,7 +160,7 @@ export default function OrdersPage() {
                 </span>
                 <span className="orders-order__amount"><strong>{formatCartPrice(orderAmount)}</strong><span>{tickets.length}석</span></span>
                 <span className="orders-order__state" id={summaryId}>
-                  <span className="orders-order__badge" data-cancelled={cancelled}>{cancelled ? cancellationLabels.cancelled : '결제 완료'}</span>
+                  <span className="orders-order__badge status-colors" data-status-tone={status.tone}>{status.label}</span>
                   {!cancelled && <span>{cancellationLabels[cancellation.status]}</span>}
                 </span>
                 <span className="orders-order__action" aria-hidden="true">

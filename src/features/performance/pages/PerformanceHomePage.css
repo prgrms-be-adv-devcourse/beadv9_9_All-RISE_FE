@@ -251,20 +251,8 @@
 .performance-card__status {
   padding: 2px 8px;
   border-radius: 5px;
-  background: #edf0fc;
-  color: var(--zari-navy);
   font-size: 12px;
   font-weight: 700;
-}
-
-.performance-card__status[data-status='sold-out'] {
-  background: #eff0f4;
-  color: #51576a;
-}
-
-.performance-card__status[data-status='ongoing'] {
-  background: #fff2d8;
-  color: #975009;
 }
 
 .performance-card__title,

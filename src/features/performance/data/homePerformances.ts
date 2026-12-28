@@ -26,15 +26,11 @@ export type HomePerformance = {
   date: string
   startingPrice: number
   poster: string
+  seatSales?: { soldSeats: number; totalSeats: number }
   keywords?: string
 }
 
-export const performanceStatusLabels: Record<HomePerformance['status'], string> = {
-  upcoming: '예매 예정',
-  available: '예매 중',
-  'sold-out': '매진',
-  ongoing: '공연 진행 중',
-}
+export const tinyUniverseSeatSales = { soldSeats: 1_320, totalSeats: 1_440 }
 
 export const homePerformances: HomePerformance[] = [
   {
@@ -63,6 +59,7 @@ export const homePerformances: HomePerformance[] = [
     id: 'tiny-universe',
     category: 'musical',
     status: 'available',
+    seatSales: tinyUniverseSeatSales,
     title: '작은 우주',
     venue: '드림 아트센터',
     date: '2027.02.03 ~ 03.30',

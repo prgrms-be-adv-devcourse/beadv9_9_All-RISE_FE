@@ -55,20 +55,8 @@
 .performance-detail__status {
   padding: 3px 8px;
   border-radius: 5px;
-  background: var(--detail-tint);
-  color: var(--zari-navy);
   font-size: 12px;
   font-weight: 750;
-}
-
-.performance-detail__status[data-status='sold-out'] {
-  background: #e8eaf0;
-  color: #51576a;
-}
-
-.performance-detail__status[data-status='ongoing'] {
-  background: #fff2d8;
-  color: #975009;
 }
 
 .performance-detail__facts {
@@ -225,7 +213,7 @@
 }
 
 .performance-booking__availability[data-sold-out] {
-  color: #a52520;
+  color: var(--status-sold-out-ink);
   font-weight: 750;
 }
 

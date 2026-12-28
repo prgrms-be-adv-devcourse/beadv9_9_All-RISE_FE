@@ -335,8 +335,8 @@
 }
 
 .payment-complete__check {
-  background: #d7ece0;
-  color: #236241;
+  background: var(--status-success-bg);
+  color: var(--status-success-ink);
 }
 
 .payment-complete__performances,
@@ -409,8 +409,8 @@
 }
 
 .payment-failed__icon {
-  background: #fcebea;
-  color: #b42318;
+  background: var(--status-danger-bg);
+  color: var(--status-danger-ink);
 }
 
 .payment-failed__notice {
@@ -418,8 +418,8 @@
   gap: 4px;
   padding: 12px 14px;
   border-radius: 8px;
-  background: var(--payment-tint);
-  color: var(--zari-navy);
+  background: var(--status-info-bg);
+  color: var(--status-info-ink);
   font-size: 14px;
 }
 

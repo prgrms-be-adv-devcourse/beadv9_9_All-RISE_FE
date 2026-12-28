@@ -5,9 +5,9 @@ import {
   homePerformances,
   partnerVenues,
   performanceCategories,
-  performanceStatusLabels,
 } from '../data/homePerformances'
 import type { CategoryId, HomePerformance } from '../data/homePerformances'
+import { getPerformanceDisplayStatus, performanceStatuses } from '../data/performanceStatuses'
 import './PerformanceHomePage.css'
 
 type PerformanceSectionProps = {
@@ -53,7 +53,8 @@ export default function PerformanceHomePage() {
       performance.title,
       performance.venue,
       performance.date,
-      performanceStatusLabels[performance.status],
+      performanceStatuses[performance.status].label,
+      performanceStatuses[getPerformanceDisplayStatus(performance.status, performance.seatSales)].label,
       label,
       performance.keywords,
     ].join(' ').toLocaleLowerCase('ko-KR')

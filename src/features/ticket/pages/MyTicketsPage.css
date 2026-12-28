@@ -89,20 +89,20 @@
 .my-ticket__badge {
   padding: 3px 8px;
   border-radius: 6px;
-  background: #edf0fa;
-  color: var(--zari-navy);
+  background: var(--status-success-bg);
+  color: var(--status-success-ink);
   font-size: 12px;
   font-weight: 750;
 }
 
 .my-ticket__badge:is([data-status='offered'], [data-status='listed']) {
-  background: #fff4db;
-  color: #825211;
+  background: var(--status-warning-bg);
+  color: var(--status-warning-ink);
 }
 
-.my-ticket__badge:is([data-status='exchanged'], [data-status='past']) {
-  background: #eef0f6;
-  color: #33437a;
+.my-ticket__badge[data-status='past'] {
+  background: var(--status-neutral-bg);
+  color: var(--status-neutral-ink);
 }
 
 .my-ticket__seat {

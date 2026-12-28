@@ -1,16 +1,9 @@
 import type { BusinessType, SellerApplicationDetails } from './sellerApplicationPreview'
-
-export const sellerReviewStatuses = {
-  pending: '심사 중',
-  approved: '승인',
-  rejected: '거절',
-} as const
+import type { SellerReviewStatus } from './sellerReviewStatuses'
 
 export const sellerReviewAdminEmail = 'admin@zari.kr'
 
 export const sellerRejectionReasons = ['정보 불일치', '휴폐업', '예금주 불일치', '중복 등록', '허위 정보', '기타']
-
-export type SellerReviewStatus = keyof typeof sellerReviewStatuses
 
 type SellerReviewSubmission = {
   id: string

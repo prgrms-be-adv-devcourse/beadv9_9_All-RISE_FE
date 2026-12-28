@@ -1,5 +1,6 @@
 import { useLayoutEffect, useState } from 'react'
 import { useOutletContext } from 'react-router'
+import { payoutStatuses } from '@/features/settlement/data/settlementStatuses'
 import AdminPagination from './AdminPagination'
 import type { AdminSettlementRunPreview } from './useAdminSettlementRunPreview'
 import './AdminSettlementRunPage.css'
@@ -21,7 +22,6 @@ const metrics = [
   { label: '수수료 합계', value: '1,344,500원' },
 ]
 const columns = ['공연', '판매자', '지급 금액', '정산', '지급', '실패 사유', '처리']
-const payoutLabels = { pending: '지급 대기', paid: '지급 완료', failed: '지급 실패' }
 
 export default function AdminSettlementRunPage() {
   const { settlementRun } = useOutletContext<{ settlementRun: AdminSettlementRunPreview }>()
@@ -105,13 +105,15 @@ export default function AdminSettlementRunPage() {
                     </td>
                     <td role="cell">
                       <span className="admin-settlement-run__mobile-label" aria-hidden="true">정산</span>
-                      <span className="admin-settlement-run__badge" data-status={payout === 'pending' ? 'pending' : 'paid'}>
-                        {payout === 'pending' ? '정산 대기' : '정산 완료'}
+                      <span className="admin-settlement-run__badge status-colors" data-status-tone={payoutStatuses[payout].settlement.tone}>
+                        {payoutStatuses[payout].settlement.label}
                       </span>
                     </td>
                     <td role="cell">
                       <span className="admin-settlement-run__mobile-label" aria-hidden="true">지급</span>
-                      <span className="admin-settlement-run__badge" data-status={payout}>{payoutLabels[payout]}</span>
+                      <span className="admin-settlement-run__badge status-colors" data-status-tone={payoutStatuses[payout].tone}>
+                        {payoutStatuses[payout].label}
+                      </span>
                     </td>
                     <td className="admin-settlement-run__failure" data-empty={payout !== 'failed' || undefined} role="cell">
                       <span className="admin-settlement-run__mobile-label" aria-hidden="true">실패 사유</span>

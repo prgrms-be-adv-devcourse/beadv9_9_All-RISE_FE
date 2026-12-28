@@ -1,6 +1,5 @@
 import { useState } from 'react'
-
-type PayoutStatus = 'pending' | 'paid' | 'failed'
+import type { PayoutStatus } from '@/features/settlement/data/settlementStatuses'
 
 export type SettlementStatement = {
   id: string

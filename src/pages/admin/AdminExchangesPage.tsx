@@ -1,7 +1,8 @@
 import { useLayoutEffect, useState, useSyncExternalStore } from 'react'
 import { formatExchangeDate } from '@/features/ticket/data/exchangePreview'
+import { exchangeStatuses } from '@/features/ticket/data/exchangeStatuses'
 import AdminCheckIcon from './AdminCheckIcon'
-import { adminExchangeFilterLabels, adminExchangeRecords, adminExchangeStatusLabels, adminExchangeSummary } from './adminExchangesPreview'
+import { adminExchangeFilterLabels, adminExchangeRecords, adminExchangeSummary } from './adminExchangesPreview'
 import type { AdminExchangeFilter, AdminExchangeParty, AdminExchangeRecord, AdminExchangeStatus, AdminExchangeStep } from './adminExchangesPreview'
 import AdminPagination from './AdminPagination'
 import './AdminExchangesPage.css'
@@ -35,7 +36,8 @@ function ExchangeTime({ at }: { at: number }) {
 }
 
 function ExchangeBadge({ status }: { status: AdminExchangeStatus }) {
-  return <span className="admin-exchanges__badge" data-status={status}>{adminExchangeStatusLabels[status]}</span>
+  const { label, tone } = exchangeStatuses[status]
+  return <span className="admin-exchanges__badge status-colors" data-status-tone={tone}>{label}</span>
 }
 
 function TicketChange({ party }: { party: AdminExchangeParty }) {
@@ -68,7 +70,7 @@ function exchangeHistory(record: AdminExchangeRecord): readonly AdminExchangeSte
     ]
   }
 
-  return [{ label: adminExchangeStatusLabels[status] + ' · ' + before + ' 유지', at, status }]
+  return [{ label: exchangeStatuses[status].label + ' · ' + before + ' 유지', at, status }]
 }
 
 function ExchangeHistory({ record, id }: { record: AdminExchangeRecord; id?: string }) {
@@ -80,8 +82,8 @@ function ExchangeHistory({ record, id }: { record: AdminExchangeRecord; id?: str
       <h2>티켓 이력 <span>· {ticketNumber}</span></h2>
       <ol>
         {steps.map(({ label, at, status }) => (
-          <li key={label} data-status={status}>
-            <span className="admin-exchange-history__icon" aria-hidden="true">
+          <li key={label}>
+            <span className="admin-exchange-history__icon status-colors" data-status-tone={exchangeStatuses[status].tone} aria-hidden="true">
               {status === 'completed' ? <AdminCheckIcon /> : status === 'failed' ? '×' : '·'}
             </span>
             <div>

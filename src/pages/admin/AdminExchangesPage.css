@@ -266,27 +266,6 @@
   font-weight: 700;
 }
 
-.admin-exchanges [data-status='completed'] {
-  --exchange-badge-bg: #e6f2ed;
-  --exchange-badge-ink: #245940;
-}
-
-.admin-exchanges [data-status='open'] {
-  --exchange-badge-bg: #fff1d2;
-  --exchange-badge-ink: #7b5116;
-}
-
-.admin-exchanges [data-status='failed'] {
-  --exchange-badge-bg: #fcebed;
-  --exchange-badge-ink: #a23643;
-}
-
-.admin-exchanges__badge,
-.admin-exchange-history__icon {
-  background: var(--exchange-badge-bg, #edf0f5);
-  color: var(--exchange-badge-ink, #495269);
-}
-
 .admin-exchanges__list > .admin-pagination {
   margin-block-start: auto;
 }

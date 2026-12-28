@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef, useState } from 'react'
+import { orderStatuses } from '@/features/order/data/orderStatuses'
 import AdminCheckIcon from './AdminCheckIcon'
-import { adminOrderPreviewDate, adminOrdersPreview, adminOrderStatusLabels, adminOrderSummary } from './adminOrdersPreview'
+import { adminOrderPreviewDate, adminOrdersPreview, adminOrderSummary } from './adminOrdersPreview'
 import type { AdminOrderPreview, AdminOrderStatus, AdminOrderStep } from './adminOrdersPreview'
 import AdminPagination from './AdminPagination'
 import './AdminOrdersPage.css'
@@ -11,7 +12,7 @@ const periods = [
   { value: 'month', label: '최근 30일', days: 30 },
 ] as const
 
-const statuses = ['all', ...Object.keys(adminOrderStatusLabels)] as ('all' | AdminOrderStatus)[]
+const statuses = ['all', ...Object.keys(orderStatuses)] as ('all' | AdminOrderStatus)[]
 const pageSize = 8
 const previewEnd = Date.parse(adminOrderPreviewDate)
 const dayMs = 24 * 60 * 60 * 1_000
@@ -51,9 +52,8 @@ function normalizeSearch(value: string) {
 }
 
 function OrderStatus({ status }: { status: AdminOrderStatus }) {
-  return (
-    <span className="admin-orders__badge" data-status={status}>{adminOrderStatusLabels[status]}</span>
-  )
+  const { label, tone } = orderStatuses[status]
+  return <span className="admin-orders__badge status-colors" data-status-tone={tone}>{label}</span>
 }
 
 function OrderTime({ value }: { value: string }) {
@@ -149,7 +149,7 @@ export default function AdminOrdersPage() {
       <div className="admin-orders__content admin-list-page__body">
         <dl className="admin-orders__summary" aria-label="주문·결제 요약">
           {adminOrderSummary.map(({ label, value, note, status }) => (
-            <div className="admin-orders__stat" key={label} data-status={status}>
+            <div className="admin-orders__stat" key={label} data-status-tone={status === 'cancelled' ? undefined : orderStatuses[status].tone}>
               <dt>{label}</dt>
               <dd className="admin-orders__stat-value">{value}</dd>
               <dd>{note}</dd>
@@ -181,7 +181,7 @@ export default function AdminOrdersPage() {
               <div className="admin-orders__statuses" role="group" aria-label="주문 상태">
                 {statuses.map((status) => (
                   <button key={status} className="admin-orders__status-filter" type="button" aria-pressed={filters.status === status} onClick={() => updateFilters({ status })}>
-                    {status === 'all' ? '전체' : status === 'cancelled' ? '취소' : adminOrderStatusLabels[status]}
+                    {status === 'all' ? '전체' : status === 'cancelled' ? '취소' : orderStatuses[status].label}
                     <span className="admin-orders__count">
                       {status === 'all' ? matchingOrders.length : matchingOrders.filter((order) => order.status === status).length}
                     </span>

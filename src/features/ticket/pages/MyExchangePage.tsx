@@ -4,14 +4,15 @@ import type { SiteRouteContext } from '@/App'
 import MyPageLayout from '@/components/layout/MyPageLayout'
 import MyExchangePostCard from '../components/MyExchangePostCard'
 import { formatExchangeDate } from '../data/exchangePreview'
+import { exchangeStatuses } from '../data/exchangeStatuses'
 import './ExchangePage.css'
 
-const proposalStatusLabels = {
-  pending: '응답 대기',
-  rejected: '거절됨',
-  expired: '만료됨',
-  withdrawn: '철회됨',
-}
+const proposalStatuses = {
+  pending: { label: '응답 대기', tone: 'warning' },
+  rejected: { label: '거절됨', tone: 'danger' },
+  expired: exchangeStatuses.expired,
+  withdrawn: { label: '철회됨', tone: 'neutral' },
+} as const
 
 export default function MyExchangePage() {
   const { exchange } = useOutletContext<SiteRouteContext>()
@@ -75,7 +76,9 @@ export default function MyExchangePage() {
                       <p className="exchange-help">{status === 'pending' ? `내 티켓 ${proposal.ticket.seat}으로` : proposal.note ?? '교환 마감이 지남'}</p>
                     </div>
                     <div className="exchange-actions">
-                      <span className="exchange-badge" data-tone={status === 'pending' ? undefined : 'muted'}>{proposalStatusLabels[status]}</span>
+                      <span className="exchange-badge" data-status-tone={proposalStatuses[status].tone}>
+                        {proposalStatuses[status].label}
+                      </span>
                       {status === 'pending' && (
                         <button className="exchange-button exchange-button--small" type="button" onClick={() => exchange.withdrawProposal(proposal.id)}>철회</button>
                       )}

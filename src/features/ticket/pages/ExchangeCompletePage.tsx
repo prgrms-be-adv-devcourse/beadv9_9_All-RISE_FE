@@ -2,6 +2,7 @@ import { useLayoutEffect } from 'react'
 import { Link, useLocation, useOutletContext, useParams } from 'react-router'
 import type { SiteRouteContext } from '@/App'
 import { formatExchangeDate } from '../data/exchangePreview'
+import { exchangeStatuses } from '../data/exchangeStatuses'
 import './ExchangePage.css'
 
 export default function ExchangeCompletePage() {
@@ -21,7 +22,7 @@ export default function ExchangeCompletePage() {
         {account && receipt ? (
           <section className="exchange-panel exchange-complete" aria-labelledby="exchange-complete-title">
             <header className="exchange-complete__header">
-              <span className="exchange-complete__check" aria-hidden="true">
+              <span className="exchange-complete__check status-colors" data-status-tone={exchangeStatuses.completed.tone} aria-hidden="true">
                 <svg fill="none" height="28" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" viewBox="0 0 24 24" width="28">
                   <path d="M5 12.5l4.5 4.5L19 7.5" />
                 </svg>
@@ -60,7 +61,7 @@ export default function ExchangeCompletePage() {
           </section>
         ) : (
           <section className="exchange-panel exchange-empty">
-            <h1>교환 완료</h1>
+            <h1>{exchangeStatuses.completed.label}</h1>
             <p>확인할 수 있는 교환 내역이 없어요.</p>
             <Link className="exchange-button exchange-button--primary" to={myExchangeTo}>내 교환으로</Link>
           </section>

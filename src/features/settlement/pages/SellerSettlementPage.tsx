@@ -1,5 +1,6 @@
 import { SellerDataTable, SellerMetrics } from '@/components/layout/SellerDashboardSections'
 import SellerPageLayout from '@/components/layout/SellerPageLayout'
+import { payoutStatuses } from '../data/settlementStatuses'
 import { nextSellerSettlement, sellerSettlementExamples } from '../data/sellerSettlementPreview'
 import './SellerSettlementPage.css'
 
@@ -42,16 +43,16 @@ export default function SellerSettlementPage() {
           {
             label: '정산',
             render: ({ status }) => (
-              <span className="seller-status" data-tone={status === 'paid' ? 'info' : 'warning'}>
-                {status === 'paid' ? '정산 완료' : '정산 대기'}
+              <span className="seller-status status-colors" data-status-tone={payoutStatuses[status].settlement.tone}>
+                {payoutStatuses[status].settlement.label}
               </span>
             ),
           },
           {
             label: '지급',
             render: ({ status }) => (
-              <span className="seller-status" data-tone={status === 'paid' ? 'info' : undefined}>
-                {status === 'paid' ? '지급 완료' : '지급 대기'}
+              <span className="seller-status status-colors" data-status-tone={payoutStatuses[status].tone}>
+                {payoutStatuses[status].label}
               </span>
             ),
           },

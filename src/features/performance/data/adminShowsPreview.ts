@@ -1,4 +1,5 @@
-import { performanceCategories, performanceStatusLabels } from './homePerformances'
+import { performanceCategories, tinyUniverseSeatSales } from './homePerformances'
+import type { PerformanceStatus } from './performanceStatuses'
 import { winterLiveSellerSessions } from './sellerPerformancePreview'
 
 export const adminShowCategories = [
@@ -6,16 +7,8 @@ export const adminShowCategories = [
   { id: 'sports', label: '스포츠' },
 ] as const
 
-export const adminShowStatusLabels = {
-  upcoming: performanceStatusLabels.upcoming,
-  available: performanceStatusLabels.available,
-  'sold-out': performanceStatusLabels['sold-out'],
-  'booking-closed': '예매 종료',
-  ended: '공연 종료',
-} as const
-
 export type AdminShowCategory = (typeof adminShowCategories)[number]['id']
-export type AdminShowStatus = keyof typeof adminShowStatusLabels
+export type AdminShowStatus = Exclude<PerformanceStatus, 'ongoing' | 'nearly-sold-out'>
 
 type AdminShowSession = {
   id: string
@@ -98,8 +91,7 @@ export const adminShowsPreview: AdminShowPreview[] = [
     venue: '드림 아트센터',
     category: 'musical',
     sessionCount: 6,
-    soldSeats: 1_320,
-    totalSeats: 1_440,
+    ...tinyUniverseSeatSales,
     salesAmount: 116_160_000,
     status: 'available',
     feePercent: 5,

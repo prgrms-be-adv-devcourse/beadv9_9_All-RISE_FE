@@ -1,9 +1,10 @@
 import { useId, useState } from 'react'
 import { reviewedSellerPerformances } from '@/features/performance/data/sellerPerformancePreview'
 import { reviewedSellerSettlements } from '@/features/settlement/data/sellerSettlementPreview'
-import { sellerRejectionReasons, sellerReviewStatuses } from '../data/adminSellerReviewPreview'
+import { sellerRejectionReasons } from '../data/adminSellerReviewPreview'
 import type { AdminSellerReview, SellerReviewDecision } from '../data/adminSellerReviewPreview'
 import { businessTypeLabels } from '../data/sellerApplicationPreview'
+import { sellerReviewStatuses } from '../data/sellerReviewStatuses'
 
 const detailDate = new Intl.DateTimeFormat('ko-KR', {
   year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit',

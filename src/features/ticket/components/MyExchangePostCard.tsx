@@ -1,6 +1,7 @@
 import { useId, useRef, useState } from 'react'
 import { getExchangeSession } from '../data/exchangePreview'
 import type { MyExchangePost } from '../data/exchangePreview'
+import { exchangeStatuses } from '../data/exchangeStatuses'
 
 type MyExchangePostCardProps = {
   post: MyExchangePost
@@ -16,6 +17,7 @@ export default function MyExchangePostCard({ post, closed, onRemove, onReject, o
   const agreementRef = useRef<HTMLInputElement>(null)
   const agreementNoticeId = useId()
   const session = getExchangeSession(post.ticket.sessionId)
+  const status = exchangeStatuses[closed ? 'expired' : 'open']
 
   function acceptProposal(proposalId: string) {
     if (agreed) {
@@ -30,7 +32,7 @@ export default function MyExchangePostCard({ post, closed, onRemove, onReject, o
     <section className="exchange-panel my-exchange-post" aria-label={`${post.ticket.seat} 내 교환 글`}>
       <div className="my-exchange-post__heading">
         <h2>내 교환 글</h2>
-        <span className="exchange-badge" data-tone={closed ? 'muted' : 'warning'}>{closed ? '만료' : '교환 대기'}</span>
+        <span className="exchange-badge" data-status-tone={status.tone}>{status.label}</span>
         <button className="exchange-button exchange-button--small" type="button" disabled={closed} onClick={onRemove}>교환 글 내리기</button>
       </div>
       <div className="exchange-inset">

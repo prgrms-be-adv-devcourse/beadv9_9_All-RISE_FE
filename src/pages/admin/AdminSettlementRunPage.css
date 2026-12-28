@@ -204,21 +204,6 @@
   white-space: nowrap;
 }
 
-.admin-settlement-run__badge[data-status='pending'] {
-  background: #f7efd6;
-  color: #7b5116;
-}
-
-.admin-settlement-run__badge[data-status='paid'] {
-  background: #e6f2ed;
-  color: #245940;
-}
-
-.admin-settlement-run__badge[data-status='failed'] {
-  background: #fcebed;
-  color: #a23643;
-}
-
 .admin-settlement-run__panel-footer {
   flex: none;
   margin-block-start: auto;

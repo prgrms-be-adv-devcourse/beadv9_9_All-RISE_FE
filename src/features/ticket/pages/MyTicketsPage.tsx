@@ -2,14 +2,15 @@ import { useState } from 'react'
 import { Link, useLocation, useOutletContext } from 'react-router'
 import type { SiteRouteContext } from '@/App'
 import MyPageLayout from '@/components/layout/MyPageLayout'
+import { exchangeStatuses } from '../data/exchangeStatuses'
 import { getMyTicketGroups } from '../data/myTickets'
 import type { MyTicket } from '../data/myTickets'
 import './MyTicketsPage.css'
 
 const statusLabels: Record<MyTicket['status'], string> = {
   available: '유효',
-  offered: '교환 대기 · 제안 중',
-  listed: '교환 대기',
+  offered: exchangeStatuses.open.label + ' · 제안 중',
+  listed: exchangeStatuses.open.label,
   exchanged: '교환으로 받음',
 }
 

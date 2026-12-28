@@ -55,7 +55,7 @@
 }
 
 .admin-orders__stat-value {
-  color: var(--order-status-ink, var(--zari-navy));
+  color: var(--status-ink, var(--zari-navy));
   font-size: 21px;
   font-variant-numeric: tabular-nums;
   font-weight: 800;
@@ -247,33 +247,11 @@
   text-underline-offset: 3px;
 }
 
-.admin-orders [data-status='paid'] {
-  --order-status-bg: #e6f2ed;
-  --order-status-ink: #245940;
-}
-
-.admin-orders [data-status='paying'] {
-  --order-status-bg: #eaf0fb;
-  --order-status-ink: #354d80;
-}
-
-.admin-orders [data-status='failed'] {
-  --order-status-bg: #fcebed;
-  --order-status-ink: #a23643;
-}
-
-.admin-orders [data-status='compensation'] {
-  --order-status-bg: #fff1d2;
-  --order-status-ink: #7b5116;
-}
-
 .admin-orders__badge {
   display: inline-flex;
   flex: none;
   padding: 2px 6px;
   border-radius: 5px;
-  background: var(--order-status-bg, #edf0f5);
-  color: var(--order-status-ink, #495269);
   font-size: 11px;
   font-weight: 700;
   white-space: nowrap;
@@ -395,14 +373,14 @@
   height: 19px;
   place-items: center;
   border-radius: 50%;
-  background: #e6f2ed;
-  color: #245940;
+  background: var(--status-success-bg);
+  color: var(--status-success-ink);
   font-weight: 750;
 }
 
 .admin-order-detail__history [data-state='failed'] .admin-order-detail__step-icon {
-  background: #fcebed;
-  color: #a23643;
+  background: var(--status-danger-bg);
+  color: var(--status-danger-ink);
 }
 
 .admin-order-detail__history [data-state='waiting'] .admin-order-detail__step-icon {

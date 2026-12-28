@@ -31,18 +31,18 @@
 }
 
 .admin-seller-reviews [data-status='pending'] {
-  --review-status-ink: #805115;
-  --review-status-bg: #fff2d4;
+  --review-status-ink: var(--status-review-pending-ink);
+  --review-status-bg: var(--status-review-pending-bg);
 }
 
 .admin-seller-reviews [data-status='approved'] {
-  --review-status-ink: #285e41;
-  --review-status-bg: #e5f1e9;
+  --review-status-ink: var(--status-review-approved-ink);
+  --review-status-bg: var(--status-review-approved-bg);
 }
 
 .admin-seller-reviews [data-status='rejected'] {
-  --review-status-ink: #99343e;
-  --review-status-bg: #fcecee;
+  --review-status-ink: var(--status-review-rejected-ink);
+  --review-status-bg: var(--status-review-rejected-bg);
 }
 
 .admin-seller-reviews__status-link {

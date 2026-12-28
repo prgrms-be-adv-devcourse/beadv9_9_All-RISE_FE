@@ -6,8 +6,9 @@ import MyPageLayout from '@/components/layout/MyPageLayout'
 import celebrationArt from '../assets/seller-approval-celebration.png'
 import SellerApplicationForm from '../components/SellerApplicationForm'
 import { businessTypeLabels } from '../data/sellerApplicationPreview'
-import { demoPreviewEnabled } from '../hooks/useAccountPreview'
 import type { SellerApplication, SellerApplicationDetails } from '../data/sellerApplicationPreview'
+import { sellerReviewStatuses } from '../data/sellerReviewStatuses'
+import { demoPreviewEnabled } from '../hooks/useAccountPreview'
 import './SellerApplicationPage.css'
 
 const steps = ['신청서 작성', '관리자 심사', '판매자 등록']
@@ -24,9 +25,9 @@ type ApplicationStatus = 'draft' | SellerApplication['status']
 
 const applicationProgress = {
   draft: { current: 0, state: 'active', note: '작성 중' },
-  pending: { current: 1, state: 'active', note: '심사 중' },
-  rejected: { current: 1, state: 'rejected', note: '반려' },
-  approved: { current: 2, state: 'approved', note: '승인 완료' },
+  pending: { current: 1, state: 'active', note: sellerReviewStatuses.pending },
+  rejected: { current: 1, state: 'rejected', note: sellerReviewStatuses.rejected },
+  approved: { current: 2, state: 'approved', note: sellerReviewStatuses.approved },
 } as const satisfies Record<ApplicationStatus, { current: number; state: string; note: string }>
 
 function ApplicationSteps({ status }: { status: ApplicationStatus }) {
@@ -34,7 +35,7 @@ function ApplicationSteps({ status }: { status: ApplicationStatus }) {
 
   return (
     <ProgressSteps
-      className="my-profile__panel"
+      className={status === 'pending' ? 'my-profile__panel seller-application__steps--pending' : 'my-profile__panel'}
       label="판매자 등록 진행 단계"
       steps={steps.map((label, index) => {
         const current = index === progress.current
@@ -112,7 +113,7 @@ export default function SellerApplicationPage() {
           <section className="my-profile__panel seller-application__status" data-status="pending" aria-labelledby="seller-pending-title">
             <span className="seller-application__status-icon" aria-hidden="true" />
             <div>
-              <h2 id="seller-pending-title">심사 중입니다</h2>
+              <h2 id="seller-pending-title">{sellerReviewStatuses.pending}입니다</h2>
               <p><ApplicationTime timestamp={application.submittedAt} /> 제출 · 관리자가 신청 내용을 확인하고 있어요.</p>
               <p>심사 결과를 이 화면에서 확인할 수 있어요.</p>
             </div>
@@ -127,8 +128,8 @@ export default function SellerApplicationPage() {
           {demoPreviewEnabled && (
             <div className="seller-application__preview" role="group" aria-label="심사 결과 개발 미리보기">
               <p>심사 결과 미리보기</p>
-              <button className="my-profile__button" type="button" onClick={() => previewReview('approved')}>승인 완료 미리보기</button>
-              <button className="my-profile__button" type="button" onClick={() => previewReview('rejected')}>반려 미리보기</button>
+              <button className="my-profile__button" type="button" onClick={() => previewReview('approved')}>{sellerReviewStatuses.approved} 미리보기</button>
+              <button className="my-profile__button" type="button" onClick={() => previewReview('rejected')}>{sellerReviewStatuses.rejected} 미리보기</button>
             </div>
           )}
         </>
@@ -140,7 +141,7 @@ export default function SellerApplicationPage() {
           </div>
           <div className="seller-application__approval-copy">
             <h2 id="seller-approved-title">판매자 등록이 승인됐어요</h2>
-            <p><ApplicationTime timestamp={application.reviewedAt} /> 승인 완료</p>
+            <p><ApplicationTime timestamp={application.reviewedAt} /> {sellerReviewStatuses.approved}</p>
             <p>이제 판매자 센터에서 공연을 등록하고 관리할 수 있어요.</p>
           </div>
           <Link className="my-profile__button my-profile__button--primary seller-application__action" to={{ pathname: '/seller', search }}>
@@ -150,8 +151,8 @@ export default function SellerApplicationPage() {
       )}
       {application?.status === 'rejected' && (
         <section className="seller-application__rejection" aria-labelledby="seller-rejected-title">
-          <h2 id="seller-rejected-title">판매자 신청이 반려됐어요</h2>
-          <p><ApplicationTime timestamp={application.reviewedAt} /> 반려</p>
+          <h2 id="seller-rejected-title">판매자 신청이 거절됐어요</h2>
+          <p><ApplicationTime timestamp={application.reviewedAt} /> {sellerReviewStatuses.rejected}</p>
           <p><strong>사유 {application.reason}</strong></p>
           <p>{application.guidance} 수정한 뒤 제출하면 다시 심사해요.</p>
         </section>

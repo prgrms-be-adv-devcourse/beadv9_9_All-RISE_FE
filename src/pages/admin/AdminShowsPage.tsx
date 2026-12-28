@@ -1,10 +1,12 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import { useToast } from '@/components/common/useToast'
-import { adminShowCategories, adminShowStatusLabels, adminShowsPreview } from '@/features/performance/data/adminShowsPreview'
-import type { AdminShowCategory, AdminShowPreview, AdminShowStatus } from '@/features/performance/data/adminShowsPreview'
+import { adminShowCategories, adminShowsPreview } from '@/features/performance/data/adminShowsPreview'
+import type { AdminShowCategory, AdminShowPreview } from '@/features/performance/data/adminShowsPreview'
 import { homePerformances } from '@/features/performance/data/homePerformances'
 import { performanceDetails } from '@/features/performance/data/performanceDetails'
+import { getPerformanceDisplayStatus, performanceStatuses } from '@/features/performance/data/performanceStatuses'
+import type { PerformanceStatus } from '@/features/performance/data/performanceStatuses'
 import AdminPagination from './AdminPagination'
 import './AdminShowsPage.css'
 
@@ -26,20 +28,13 @@ function normalizeSearch(value: string) {
   return value.normalize('NFKC').toLocaleLowerCase('ko-KR').replace(/\s+/g, '')
 }
 
-function ShowStatus({ status, nearlySoldOut = false }: {
-  status: AdminShowStatus
-  nearlySoldOut?: boolean
-}) {
-  return (
-    <span className="admin-shows__badge" data-status={nearlySoldOut ? 'nearly-sold-out' : status}>
-      {nearlySoldOut ? '매진 임박' : adminShowStatusLabels[status]}
-    </span>
-  )
+function ShowStatus({ status }: { status: PerformanceStatus }) {
+  const { label, tone } = performanceStatuses[status]
+  return <span className="admin-shows__badge status-colors" data-status-tone={tone}>{label}</span>
 }
 
 function ShowStatusBadge({ show }: { show: AdminShowPreview }) {
-  const nearlySoldOut = show.status === 'available' && show.totalSeats > 0 && show.soldSeats / show.totalSeats >= 0.9
-  return <ShowStatus status={show.status} nearlySoldOut={nearlySoldOut} />
+  return <ShowStatus status={getPerformanceDisplayStatus(show.status, show)} />
 }
 
 function AdminShowDetail({ show }: { show: AdminShowPreview }) {
@@ -203,7 +198,7 @@ export default function AdminShowsPage() {
                   aria-pressed={filters.status === status}
                   onClick={() => updateFilters({ status })}
                 >
-                  {status === 'all' ? '전체' : adminShowStatusLabels[status]}
+                  {status === 'all' ? '전체' : performanceStatuses[status].label}
                   <span>{status === 'all' ? matchingShows.length : matchingShows.filter((show) => show.status === status).length}</span>
                 </button>
               ))}

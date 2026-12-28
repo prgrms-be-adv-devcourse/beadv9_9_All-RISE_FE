@@ -1,14 +1,6 @@
-export const adminOrderStatusLabels = {
-  pending: '결제 대기',
-  paying: '결제 중',
-  paid: '결제 완료',
-  failed: '결제 실패',
-  expired: '만료',
-  cancelled: '취소 완료',
-  compensation: '보상 필요',
-} as const
+import type { OrderStatus } from '@/features/order/data/orderStatuses'
 
-export type AdminOrderStatus = keyof typeof adminOrderStatusLabels
+export type AdminOrderStatus = OrderStatus
 
 export type AdminOrderStep = {
   label: string

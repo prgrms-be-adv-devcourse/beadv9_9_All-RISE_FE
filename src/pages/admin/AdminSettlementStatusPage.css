@@ -244,21 +244,6 @@
   white-space: nowrap;
 }
 
-.admin-settlement-status__badge[data-tone='paid'] {
-  background: #e6f2ed;
-  color: #245940;
-}
-
-.admin-settlement-status__badge[data-tone='pending'] {
-  background: #f7efd6;
-  color: #7b5116;
-}
-
-.admin-settlement-status__badge[data-tone='failed'] {
-  background: #fcebed;
-  color: #a23643;
-}
-
 .admin-settlement-status__reason-trigger {
   display: inline-flex;
   align-items: center;

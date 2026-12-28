@@ -9,13 +9,6 @@ export const adminExchangeFilterLabels = {
 export type AdminExchangeFilter = keyof typeof adminExchangeFilterLabels
 export type AdminExchangeStatus = Exclude<AdminExchangeFilter, 'all'>
 
-export const adminExchangeStatusLabels: Record<AdminExchangeStatus, string> = {
-  completed: '교환 완료',
-  open: '교환 대기',
-  closed: '교환 취소',
-  failed: '교환 실패 · 되돌림',
-}
-
 export type AdminExchangeParty = {
   member: string
   before: string

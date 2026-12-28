@@ -1,7 +1,6 @@
 .exchange-page {
   --exchange-background: #f4f5f8;
   --exchange-tint: #edf0fa;
-  --exchange-warning: #825211;
   --exchange-danger: #9b2922;
 
   background: var(--exchange-background);
@@ -79,28 +78,25 @@
   width: fit-content;
   padding: 3px 7px;
   border-radius: 5px;
-  background: var(--exchange-tint);
-  color: var(--zari-navy);
+  background: var(--status-bg, var(--exchange-tint));
+  color: var(--status-ink, var(--zari-navy));
   font-size: 12px;
   font-weight: 750;
 }
 
-.exchange-badge[data-tone='warning'],
-.exchange-notice[data-tone='warning'],
+.exchange-notice[data-tone='warning'] {
+  background: var(--status-warning-bg);
+  color: var(--status-warning-ink);
+}
+
+.exchange-notice[data-tone='danger'] {
+  background: var(--status-danger-bg);
+  color: var(--status-danger-ink);
+}
+
 .exchange-agreement--highlight {
   background: #fff3da;
-  color: var(--exchange-warning);
-}
-
-.exchange-badge[data-tone='danger'],
-.exchange-notice[data-tone='danger'] {
-  background: #ffefed;
-  color: var(--exchange-danger);
-}
-
-.exchange-badge[data-tone='muted'] {
-  background: #eef0f5;
-  color: var(--zari-muted);
+  color: #825211;
 }
 
 .exchange-notice {
@@ -576,8 +572,6 @@ body:has(.exchange-proposal[open]) {
   height: 56px;
   place-items: center;
   border-radius: 50%;
-  background: var(--exchange-tint);
-  color: var(--zari-navy);
 }
 
 .exchange-complete__tickets {

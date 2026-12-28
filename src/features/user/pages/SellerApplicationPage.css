@@ -143,9 +143,27 @@
   border-radius: 50%;
 }
 
+.seller-application__steps--pending [data-state='active'] {
+  --step-label: var(--status-review-pending-ink);
+  --step-icon-background: var(--status-review-pending-bg);
+  --step-icon-color: var(--status-review-pending-ink);
+}
+
+.seller-application .progress-steps [data-state='approved'] {
+  --step-label: var(--status-review-approved-ink);
+  --step-icon-background: var(--status-review-approved-bg);
+  --step-icon-color: var(--status-review-approved-ink);
+}
+
+.seller-application .progress-steps [data-state='rejected'] {
+  --step-label: var(--status-review-rejected-ink);
+  --step-icon-background: var(--status-review-rejected-bg);
+  --step-icon-color: var(--status-review-rejected-ink);
+}
+
 .seller-application__status[data-status='pending'] .seller-application__status-icon {
-  background: #fff2d2;
-  color: #895717;
+  background: var(--status-review-pending-bg);
+  color: var(--status-review-pending-ink);
 }
 
 .seller-application__status[data-status='pending'] .seller-application__status-icon::before {
@@ -255,8 +273,8 @@
   gap: 5px;
   border: 1px solid #efd4d1;
   border-radius: 10px;
-  background: #fff0ee;
-  color: #8a2118;
+  background: var(--status-review-rejected-bg);
+  color: var(--status-review-rejected-ink);
   font-size: 14px;
 }
 
