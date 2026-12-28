@@ -46,6 +46,65 @@ npm run build -- --mode demo
 | `npm test` | 공통 API 응답과 오류 처리 테스트 실행 |
 | `npm run build` | TypeScript 타입 검사 및 배포용 파일 생성 |
 
+## 상태 표시
+
+관리자·구매자·판매자 화면은 같은 의미의 상태에 공통 문구와 색상을 사용합니다. 관리자 페이지는 `src/pages/admin/`에 있고, 상태 표시 정의는 각 기능의 `data/` 폴더에 있습니다.
+
+### 수정 위치
+
+| 바꾸려는 항목 | 수정 파일 | 수정할 값 |
+| --- | --- | --- |
+| 공통 배경색과 글자색 | `src/components/common/statusColors.css` | 해당 색상 토큰의 `-bg`, `-ink` |
+| 공연 상태와 매진 임박 기준 | `src/features/performance/data/performanceStatuses.ts` | `performanceStatuses`, `getPerformanceDisplayStatus` |
+| 주문·결제 상태 | `src/features/order/data/orderStatuses.ts` | `orderStatuses` |
+| 교환 상태 | `src/features/ticket/data/exchangeStatuses.ts` | `exchangeStatuses` |
+| 정산·지급 상태 | `src/features/settlement/data/settlementStatuses.ts` | `settlementStatuses`, `payoutStatuses` |
+| 판매자 심사 문구 | `src/features/user/data/sellerReviewStatuses.ts` | `sellerReviewStatuses`의 심사 중·승인·거절 문구 |
+
+특정 상태의 문구나 색상을 바꿀 때는 해당 기능의 `label` 또는 `tone`을 수정합니다. 예를 들어 `performanceStatuses.available.label`을 바꾸면 관리자 공연 목록, 구매자 공연 목록·상세, 판매자 내 공연에 함께 반영됩니다. 공통 토큰의 색을 바꾸면 그 토큰을 사용하는 모든 화면에 반영됩니다.
+
+### 화면에서 사용하기
+
+상태 키로 공통 정의를 조회합니다. 배지의 기존 클래스에 `status-colors`를 추가하고 `data-status-tone`에 공통 정의의 `tone`을 지정합니다.
+
+```tsx
+import { orderStatuses } from '@/features/order/data/orderStatuses'
+import type { OrderStatus } from '@/features/order/data/orderStatuses'
+
+function OrderStatusBadge({ status }: { status: OrderStatus }) {
+  const { label, tone } = orderStatuses[status]
+
+  return (
+    <span className="admin-orders__badge status-colors" data-status-tone={tone}>
+      {label}
+    </span>
+  )
+}
+```
+
+### 공통 색상
+
+| 토큰 | 배경색 | 글자색 | 표시 예시 |
+| --- | --- | --- | --- |
+| `info` | `#EAF0FB` | `#354D80` | 예매 예정, 결제 중 |
+| `success` | `#E6F2ED` | `#245940` | 예매 중, 결제 완료, 교환 완료, 지급 완료 |
+| `warning` | `#FFF1D2` | `#7B5116` | 매진 임박, 교환 대기, 보상 필요 |
+| `danger` | `#FCEBED` | `#A23643` | 결제 실패, 교환 실패, 지급 실패 |
+| `neutral` | `#EDF0F5` | `#495269` | 공연 종료, 만료, 취소 완료 |
+| `sold-out` | `#F5E8F3` | `#78265E` | 매진 |
+| `payout-pending` | `#F7EFD6` | `#7B5116` | 정산 대기, 지급 대기 |
+| `review-pending` | `#FFF2D4` | `#805115` | 심사 중 |
+| `review-approved` | `#E5F1E9` | `#285E41` | 승인 |
+| `review-rejected` | `#FCECEE` | `#99343E` | 거절 |
+
+판매자 심사 요약과 신청 화면은 `--status-review-*` CSS 변수를 직접 참조합니다.
+
+### API 연동 시 확인할 표시 규칙
+
+- **공연** 배지는 `getPerformanceDisplayStatus`로 표시 상태를 구합니다. `available` 상태에서 전체 좌석 수가 0보다 크고 판매율이 90% 이상이면 **매진 임박**으로 표시합니다. 예매 동작에는 공연의 원래 상태를 사용합니다.
+- **정산과 지급**은 각각 표시합니다. 지급이 실패해도 정산서가 생성된 건은 **정산 완료**와 **지급 실패**가 함께 표시됩니다.
+- **서버 상태 코드**와 화면 상태 키가 다르면 각 기능의 API 연동부에서 대응하는 키로 매핑한 뒤 공통 표시 정의를 사용합니다.
+
 ## 공통 알림
 
 ### 화면에서 직접 띄우기
