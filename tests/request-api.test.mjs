@@ -2,12 +2,17 @@ import assert from 'node:assert/strict'
 import { after, test } from 'node:test'
 import { createServer } from 'vite'
 
+const backendUrl = 'https://backend.example.test'
+
 // Use Vite to load the API client with its import.meta.env values.
 const vite = await createServer({
   envFile: false,
   logLevel: 'silent',
   mode: 'test',
-  define: { 'import.meta.env.DEV': 'false' },
+  define: {
+    'import.meta.env.DEV': 'false',
+    'import.meta.env.VITE_API_BASE_URL': JSON.stringify(backendUrl + '/'),
+  },
   optimizeDeps: { noDiscovery: true },
   server: { middlewareMode: true, hmr: false, watch: null },
 })
@@ -39,13 +44,21 @@ function collectFeedback(context) {
   return received
 }
 
-test('성공하면 응답 본문을 반환한다', async (context) => {
-  const body = { errNo: 0, data: 'pong' }
+test('백엔드 주소와 도메인 경로로 요청하고 성공 응답 본문을 반환한다', async (context) => {
+  const body = { errNo: 0, data: { balance: 10000 } }
   mockResponse(context, body)
   const feedback = collectFeedback(context)
 
-  assert.deepEqual(await requestApi('/api/ping'), body)
+  assert.deepEqual(await requestApi('/wallet/balance'), body)
+  assert.equal(fetch.mock.calls[0].arguments[0], backendUrl + '/wallet/balance')
   assert.deepEqual(feedback, [])
+})
+
+test('개발 프록시는 백엔드 경로와 쿼리 문자열을 보존한다', () => {
+  const proxy = vite.config.server.proxy['/__backend/']
+  for (const path of ['/carts/items?cartItemIds=1', '/performances/posters', '/api/ping?count=1']) {
+    assert.equal(proxy.rewrite('/__backend' + path), path)
+  }
 })
 
 test('입력값 오류에는 서버가 보낸 안내 문구를 표시한다', async (context) => {
