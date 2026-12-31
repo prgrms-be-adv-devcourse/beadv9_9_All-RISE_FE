@@ -15,9 +15,19 @@ const vite = await createServer({
 after(() => vite.close())
 
 const { requestApi, subscribeApiErrors } = await vite.ssrLoadModule('/src/api/client.ts')
+const { setAuth, setDevUser } = await vite.ssrLoadModule('/src/api/auth.ts')
+
+const auth = { accessToken: 'test-token', user: { userId: 9, name: '홍길동', role: 'SELLER' } }
 
 function mockResponse(context, body, status = 200) {
   context.mock.method(globalThis, 'fetch', async () => Response.json(body, { status }))
+}
+
+async function getSentHeaders(context, options) {
+  mockResponse(context, { errNo: 0 })
+  await requestApi('/api/ping', options)
+  const [, { headers }] = fetch.mock.calls[0].arguments
+  return Object.fromEntries(new Headers(headers))
 }
 
 function collectFeedback(context) {
@@ -117,4 +127,28 @@ test('알림을 끈 요청은 기본 문구를 담은 예외만 전달한다', a
     message: '요청 내용을 다시 확인해 주세요.',
   })
   assert.deepEqual(feedback, [])
+})
+
+test('로그인하면 토큰과 호출부가 넣은 헤더를 함께 보낸다', async (context) => {
+  context.after(() => setAuth(null))
+  setAuth(auth)
+
+  assert.deepEqual(
+    await getSentHeaders(context, { method: 'POST', headers: { 'Idempotency-Key': 'order-1' } }),
+    { authorization: 'Bearer test-token', 'idempotency-key': 'order-1' },
+  )
+})
+
+test('로그아웃하면 토큰을 보내지 않는다', async (context) => {
+  setAuth(auth)
+  setAuth(null)
+
+  assert.deepEqual(await getSentHeaders(context), {})
+})
+
+test('개발 서버가 아니면 개발용 회원을 보내지 않는다', async (context) => {
+  context.after(() => setDevUser(null))
+  setDevUser({ userId: 1, role: 'SELLER' })
+
+  assert.deepEqual(await getSentHeaders(context), {})
 })

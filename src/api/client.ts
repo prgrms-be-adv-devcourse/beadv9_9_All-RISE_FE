@@ -1,3 +1,5 @@
+import { getAuthHeaders } from './auth'
+
 type ApiResponse = {
     errNo: number
     errMsg?: string | null
@@ -90,13 +92,21 @@ function rejectRequest(error: ApiError, showErrorAlert: boolean): never {
     throw error
 }
 
+async function fetchWithAuth(path: string, options: RequestInit): Promise<Response> {
+    // 호출부가 Headers를 넘기면 객체로 펼칠 때 내용이 사라져서 Headers끼리 합친다.
+    const headers = new Headers(getAuthHeaders())
+    new Headers(options.headers).forEach((value, name) => headers.set(name, value))
+
+    return fetch(path, { ...options, headers })
+}
+
 export async function requestApi<T extends ApiResponse>(
     path: string,
     options: ApiRequestOptions = {},
 ): Promise<T> {
     const { showErrorAlert = true, ...requestOptions } = options
 
-    const response = await fetch(path, requestOptions).catch((cause: unknown) => {
+    const response = await fetchWithAuth(path, requestOptions).catch((cause: unknown) => {
         if (requestOptions.signal?.aborted) throw cause
 
         return rejectRequest(new ApiError(networkError, { cause }), showErrorAlert)
