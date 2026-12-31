@@ -1,5 +1,6 @@
-import { useState } from 'react'
+import { useState, useSyncExternalStore } from 'react'
 import { Navigate, Outlet, useMatch, useNavigate, useSearchParams } from 'react-router'
+import { getAuth, setAuth, subscribeAuth } from '@/api/auth'
 import SellerHeader from '@/components/layout/SellerHeader'
 import SiteFooter from '@/components/layout/SiteFooter'
 import SiteHeader from '@/components/layout/SiteHeader'
@@ -38,23 +39,25 @@ export default function App() {
   const [searchParams] = useSearchParams()
   const navigate = useNavigate()
   const inSellerCenter = useMatch('/seller/*') !== null
+  const auth = useSyncExternalStore(subscribeAuth, getAuth)
   const { role: previewRole, reset: resetAccountPreview } = useAccountPreview(searchParams)
-  const memberPreview = previewRole === 'buyer'
-  const sellerPreview = previewRole === 'seller'
-  const accountPreview = previewRole !== null
-  const cart = useCartPreview(accountPreview)
-  const payment = usePaymentPreview(accountPreview, cart)
-  const exchange = useExchangePreview(accountPreview)
+  const signedIn = auth !== null || previewRole !== null
+  const isSeller = auth ? auth.user.role === 'SELLER' : previewRole === 'seller'
+  // 실제 회원에게는 예시 심사 결과를 보여 주지 않는다.
+  const memberPreview = !auth && previewRole === 'buyer'
+  const cart = useCartPreview(signedIn)
+  const payment = usePaymentPreview(signedIn, cart)
+  const exchange = useExchangePreview(signedIn)
   const profile = useProfilePreview()
   const requestedStatus = searchParams.get('sellerApplicationPreview')
   const applicationExample = memberPreview && (requestedStatus === 'pending' || requestedStatus === 'rejected')
     ? requestedStatus
     : undefined
-  const sellerApplication = useSellerApplicationPreview(accountPreview, sellerPreview ? 'approved' : applicationExample)
+  const sellerApplication = useSellerApplicationPreview(signedIn, isSeller ? 'approved' : applicationExample)
   const sellerPerformances = useSellerPerformancesPreview()
-  const account = accountPreview ? {
-    name: profile.details.name,
-    isSeller: sellerApplication.application?.status === 'approved',
+  const account = signedIn ? {
+    name: auth ? auth.user.name : profile.details.name,
+    isSeller,
     cartSeatCount: cart.activeSeatCount,
     exchangeCount: exchange.pendingCount,
     walletBalance: payment.walletBalance,
@@ -68,10 +71,11 @@ export default function App() {
     onOpenLogin: () => setAuthMode('login'),
     sellerApplication,
     sellerPerformances,
-    onLogout: leaveAccountPreview,
+    onLogout: logout,
   }
 
-  function leaveAccountPreview() {
+  function logout() {
+    setAuth(null)
     resetAccountPreview()
     sellerApplication.reset()
     sellerPerformances.reset()
@@ -92,7 +96,7 @@ export default function App() {
       {inSellerCenter ? (
         <SellerHeader businessName={sellerApplication.application?.details.businessName} />
       ) : (
-        <SiteHeader account={account} onOpenAuth={setAuthMode} onLogout={leaveAccountPreview} />
+        <SiteHeader account={account} onOpenAuth={setAuthMode} onLogout={logout} />
       )}
       <Outlet context={routeContext} />
       <SiteFooter seller={inSellerCenter} />
