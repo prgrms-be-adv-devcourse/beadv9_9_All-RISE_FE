@@ -28,6 +28,8 @@ npm run dev
 
 미리보기는 예시 계정과 데이터를 사용합니다. 팀에 링크를 공유할 때는 팀원이 접속할 수 있는 프론트엔드 주소 뒤에 위 경로를 붙입니다.
 
+개발 서버에서는 예시 계정이 회원 1번으로 백엔드를 호출합니다. 로그인 API를 연결하면 이 동작은 없어집니다.
+
 장바구니의 결제 성공·실패 미리보기 버튼을 누르면 각 결과 화면이 열립니다.
 
 공유용 정적 파일은 다음 명령으로 생성합니다.
@@ -105,6 +107,44 @@ function OrderStatusBadge({ status }: { status: OrderStatus }) {
 - **정산과 지급**은 각각 표시합니다. 지급이 실패해도 정산서가 생성된 건은 **정산 완료**와 **지급 실패**가 함께 표시됩니다.
 - **서버 상태 코드**와 화면 상태 키가 다르면 각 기능의 API 연동부에서 대응하는 키로 매핑한 뒤 공통 표시 정의를 사용합니다.
 
+## API 호출
+
+각 도메인의 `api.ts`에서 `@/api/client`의 `requestApi()`를 사용합니다. HTTP 상태가 `2xx`이고 `errNo`가 `0`이면 응답 본문을 반환합니다. 응답 `data`의 타입은 호출할 때 적습니다.
+
+```ts
+import { requestApi } from '@/api/client'
+
+type OrderPage = {
+  content: { orderId: number; orderNumber: string; totalAmount: number }[]
+  totalPages: number
+}
+
+export async function getMyOrders() {
+  const { data } = await requestApi<{ errNo: number; data: OrderPage }>('/api/orders')
+  return data
+}
+```
+
+JSON을 보낼 때는 `Content-Type`을 직접 넣습니다. `FormData`는 브라우저가 정하므로 넣지 않습니다.
+
+```ts
+export async function createOrder(cartItemIds: number[], idempotencyKey: string) {
+  const { data } = await requestApi<{ errNo: number; data: { orderId: number } }>('/api/orders', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'Idempotency-Key': idempotencyKey,
+    },
+    body: JSON.stringify({ cartItemIds }),
+  })
+  return data
+}
+```
+
+- 로그인 헤더는 `requestApi()`가 자동으로 붙입니다.
+- 화면에서 로그인 여부는 `useOutletContext<SiteRouteContext>()`의 `account`로 확인합니다. 로그인하지 않았으면 `null`입니다.
+- 로컬 개발 서버의 `/api` 요청은 Vite 프록시를 통해 `http://localhost:8080`으로 전달됩니다.
+
 ## 공통 알림
 
 ### 화면에서 직접 띄우기
@@ -136,19 +176,7 @@ export function AlertExample() {
 
 ### API 요청 실패 알림 받기
 
-각 도메인의 `api.ts`에서 `@/api/client`의 `requestApi()`를 사용합니다. HTTP 상태가 `2xx`이고 `errNo`가 `0`이면 응답 본문을 반환합니다.
-
-```ts
-import { requestApi } from '@/api/client'
-
-export function getMyOrders() {
-  return requestApi('/api/orders/me')
-}
-```
-
-`/api/orders/me`는 예시 경로입니다. 로컬 개발 서버의 `/api` 요청은 Vite 프록시를 통해 `http://localhost:8080`으로 전달됩니다.
-
-요청에 실패하면 기본적으로 공통 알림을 표시하고 `ApiError`를 던집니다. 응답에서 확인한 `errNo`와 `httpStatus`는 `ApiError`에 담깁니다.
+`requestApi()` 요청에 실패하면 기본적으로 공통 알림을 표시하고 `ApiError`를 던집니다. 응답에서 확인한 `errNo`와 `httpStatus`는 `ApiError`에 담깁니다.
 
 | 실패 상황 | 공통 알림 문구 |
 | --- | --- |
