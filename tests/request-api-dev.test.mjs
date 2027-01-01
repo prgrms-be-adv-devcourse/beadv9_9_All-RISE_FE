@@ -18,6 +18,18 @@ after(() => vite.close())
 const { requestApi } = await vite.ssrLoadModule('/src/api/client.ts')
 const { setAuth, setDevUser } = await vite.ssrLoadModule('/src/api/auth.ts')
 
+test('개발 서버에서는 도메인 경로를 내부 프록시로 요청한다', async (context) => {
+  const fetchMock = context.mock.method(globalThis, 'fetch', async () => Response.json({ errNo: 0 }))
+
+  await requestApi('/wallet/balance')
+  await requestApi('/api/ping?count=1')
+
+  assert.deepEqual(
+    fetchMock.mock.calls.map(call => call.arguments[0]),
+    ['/__backend/wallet/balance', '/__backend/api/ping?count=1'],
+  )
+})
+
 async function getSentHeaders(context) {
   context.mock.method(globalThis, 'fetch', async () => Response.json({ errNo: 0 }))
   await requestApi('/api/ping')

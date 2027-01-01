@@ -109,41 +109,24 @@ function OrderStatusBadge({ status }: { status: OrderStatus }) {
 
 ## API 호출
 
-각 도메인의 `api.ts`에서 `@/api/client`의 `requestApi()`를 사용합니다. HTTP 상태가 `2xx`이고 `errNo`가 `0`이면 응답 본문을 반환합니다. 응답 `data`의 타입은 호출할 때 적습니다.
+각 도메인의 `api.ts`에서 `@/api/client`의 `requestApi(path, options)`를 사용합니다. `path`에는 백엔드 명세 경로를 그대로 넘깁니다. HTTP 상태가 `2xx`이고 `errNo`가 `0`이면 응답 본문을 반환합니다.
+
+`GET /cart`에서 장바구니 총금액을 가져오는 예시입니다. 백엔드 `dev`에서 만료된 좌석을 총금액에서 제외하는 테스트를 참고했습니다. 
+[CartServiceTest](https://github.com/prgrms-be-adv-devcourse/beadv9_9_All-RISE_BE/blob/b72020ff4871b39bd4cd8327d628bcabd7e9631a/app/src/test/java/com/zari/order/application/CartServiceTest.java#L163-L173)
 
 ```ts
 import { requestApi } from '@/api/client'
 
-type OrderPage = {
-  content: { orderId: number; orderNumber: string; totalAmount: number }[]
-  totalPages: number
-}
-
-export async function getMyOrders() {
-  const { data } = await requestApi<{ errNo: number; data: OrderPage }>('/api/orders')
-  return data
-}
-```
-
-JSON을 보낼 때는 `Content-Type`을 직접 넣습니다. `FormData`는 브라우저가 정하므로 넣지 않습니다.
-
-```ts
-export async function createOrder(cartItemIds: number[], idempotencyKey: string) {
-  const { data } = await requestApi<{ errNo: number; data: { orderId: number } }>('/api/orders', {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      'Idempotency-Key': idempotencyKey,
-    },
-    body: JSON.stringify({ cartItemIds }),
-  })
-  return data
+export async function getCartTotal() {
+  const { data } = await requestApi<{ errNo: number; data: { totalAmount: number } }>('/cart')
+  return data.totalAmount
 }
 ```
 
 - 로그인 헤더는 `requestApi()`가 자동으로 붙입니다.
 - 화면에서 로그인 여부는 `useOutletContext<SiteRouteContext>()`의 `account`로 확인합니다. 로그인하지 않았으면 `null`입니다.
-- 로컬 개발 서버의 `/api` 요청은 Vite 프록시를 통해 `http://localhost:8080`으로 전달됩니다.
+- JSON을 보낼 때는 `Content-Type`을 직접 넣습니다. `FormData`는 브라우저가 정하므로 넣지 않습니다.
+- 로컬에서는 Vite가 기본적으로 `http://localhost:8080`에 요청을 전달합니다. 배포 환경의 백엔드 주소는 빌드 시 `VITE_API_BASE_URL`로 지정합니다.
 
 ## 공통 알림
 

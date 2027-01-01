@@ -1,4 +1,5 @@
 import { getAuthHeaders } from './auth'
+import { devApiProxyPrefix } from './config'
 
 type ApiResponse = {
     errNo: number
@@ -61,6 +62,10 @@ type ApiErrorListener = (error: ApiError) => void
 
 const apiErrorListeners = new Set<ApiErrorListener>()
 
+const apiBaseUrl = import.meta.env.DEV
+    ? devApiProxyPrefix
+    : (import.meta.env.VITE_API_BASE_URL ?? '').trim().replace(/\/+$/, '')
+
 export function subscribeApiErrors(listener: ApiErrorListener): () => void {
     apiErrorListeners.add(listener)
 
@@ -105,8 +110,9 @@ export async function requestApi<T extends ApiResponse>(
     options: ApiRequestOptions = {},
 ): Promise<T> {
     const { showErrorAlert = true, ...requestOptions } = options
+    const url = path.startsWith('/') && !path.startsWith('//') ? apiBaseUrl + path : path
 
-    const response = await fetchWithAuth(path, requestOptions).catch((cause: unknown) => {
+    const response = await fetchWithAuth(url, requestOptions).catch((cause: unknown) => {
         if (requestOptions.signal?.aborted) throw cause
 
         return rejectRequest(new ApiError(networkError, { cause }), showErrorAlert)
