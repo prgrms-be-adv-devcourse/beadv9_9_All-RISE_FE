@@ -295,3 +295,37 @@
     font-size: 12px;
   }
 }
+
+.wallet-charge-notice {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px 16px;
+  margin-bottom: 16px;
+  padding: clamp(14px, 2.4vw, 18px);
+  font-size: 14px;
+}
+
+.wallet-charge-notice[data-state='unknown'] {
+  border-color: #f0b429;
+  background: #fffaeb;
+}
+
+.wallet-charge-notice strong {
+  display: block;
+  margin-bottom: 3px;
+}
+
+.wallet-balance__retry {
+  justify-self: start;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 750;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}

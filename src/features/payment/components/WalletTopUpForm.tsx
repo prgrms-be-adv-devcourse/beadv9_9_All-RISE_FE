@@ -1,47 +1,40 @@
 import { useRef, useState } from 'react'
-import { useToast } from '@/components/common/useToast'
 import { formatCartPrice } from '@/features/order/hooks/useCartPreview'
 import {
-  isValidWalletTopUp,
-  PREVIEW_TOP_UP_LIMIT,
-  PREVIEW_TOP_UP_MINIMUM,
-  PREVIEW_TOP_UP_STEP,
-  PREVIEW_WALLET_LIMIT,
-  walletTopUpMethods,
-} from '../data/walletPreview'
-import type { WalletTopUpMethod } from '../data/walletPreview'
+  CHARGE_MAXIMUM,
+  CHARGE_MINIMUM,
+  CHARGE_STEP,
+  chargePresetAmounts,
+  getChargeAmountError,
+  parseChargeAmount,
+} from '../walletChargePolicy'
 
-const presetAmounts = [10_000, 20_000, 30_000, PREVIEW_TOP_UP_LIMIT]
-const methodDescriptions: Record<WalletTopUpMethod, string> = {
-  'bank-transfer': '내 은행 계좌에서 바로',
-  'debit-card': '신용카드는 사용할 수 없어요.',
-}
+const defaultAmount = 50_000
 
 type WalletTopUpFormProps = {
-  balance: number
-  onCharge: (amount: number, method: WalletTopUpMethod) => boolean
+  // 잔액을 불러오기 전에는 null이고, 그동안은 충전할 수 없다.
+  chargeableAmount: number | null
+  onCharge: (amount: number) => Promise<void>
 }
 
-export default function WalletTopUpForm({ balance, onCharge }: WalletTopUpFormProps) {
-  const { showAlert } = useToast()
+export default function WalletTopUpForm({ chargeableAmount, onCharge }: WalletTopUpFormProps) {
   const amountField = useRef<HTMLInputElement>(null)
-  const [preset, setPreset] = useState<number | null>(PREVIEW_TOP_UP_LIMIT)
-  const [input, setInput] = useState(PREVIEW_TOP_UP_LIMIT.toLocaleString('ko-KR'))
-  const [method, setMethod] = useState<WalletTopUpMethod>('bank-transfer')
-  const digits = input.trim().replaceAll(',', '')
-  const amount = /^\d+$/.test(digits) ? Number(digits) : 0
-  const validAmount = isValidWalletTopUp(amount)
-  const aboveLimit = validAmount && balance + amount > PREVIEW_WALLET_LIMIT
-  const amountError = input.trim() && !validAmount ? '충전 금액의 범위와 단위를 확인해 주세요.' : undefined
-  const error = aboveLimit ? '충전 후 예치금이 보유 한도를 초과해요.' : amountError
+  const [preset, setPreset] = useState<number | null>(defaultAmount)
+  const [input, setInput] = useState(defaultAmount.toLocaleString('ko-KR'))
+  const [submitting, setSubmitting] = useState(false)
+  const amount = parseChargeAmount(input)
+  const error = chargeableAmount === null ? undefined : getChargeAmountError(amount, chargeableAmount)
+  const visibleError = input.trim() ? error : undefined
+  const canCharge = chargeableAmount !== null && amount !== null && !error && !submitting
 
-  function charge() {
-    if (!validAmount || aboveLimit) return
+  async function charge() {
+    if (!canCharge || amount === null) return
 
-    if (onCharge(amount, method)) {
-      void showAlert({ title: `예치금 ${formatCartPrice(amount)}이 충전됐어요.`, status: 'success' })
-    } else {
-      void showAlert({ title: '예치금 잔액과 충전 금액을 확인해 주세요.', status: 'warning' })
+    setSubmitting(true)
+    try {
+      await onCharge(amount)
+    } finally {
+      setSubmitting(false)
     }
   }
 
@@ -51,12 +44,12 @@ export default function WalletTopUpForm({ balance, onCharge }: WalletTopUpFormPr
       aria-labelledby="wallet-top-up-title"
       onSubmit={(event) => {
         event.preventDefault()
-        charge()
+        void charge()
       }}
     >
       <h2 id="wallet-top-up-title">충전하기</h2>
       <div className="wallet-top-up__presets" role="group" aria-label="충전 금액 선택">
-        {presetAmounts.map((value) => (
+        {chargePresetAmounts.map((value) => (
           <button
             className="my-profile__button"
             key={value}
@@ -92,29 +85,30 @@ export default function WalletTopUpForm({ balance, onCharge }: WalletTopUpFormPr
           inputMode="numeric"
           maxLength={9}
           value={input}
-          aria-describedby={error ? 'wallet-top-up-help wallet-top-up-error' : 'wallet-top-up-help'}
-          aria-invalid={Boolean(error) || undefined}
+          aria-describedby={visibleError ? 'wallet-top-up-help wallet-top-up-error' : 'wallet-top-up-help'}
+          aria-invalid={Boolean(visibleError) || undefined}
           onChange={(event) => {
             setPreset(null)
             setInput(event.target.value)
           }}
         />
         <p id="wallet-top-up-help">
-          1회 {formatCartPrice(PREVIEW_TOP_UP_MINIMUM)}~{formatCartPrice(PREVIEW_TOP_UP_LIMIT)} · {formatCartPrice(PREVIEW_TOP_UP_STEP)} 단위
+          1회 {formatCartPrice(CHARGE_MINIMUM)}~{formatCartPrice(CHARGE_MAXIMUM)} · {formatCartPrice(CHARGE_STEP)} 단위
+          {chargeableAmount !== null && <> · 충전 가능 금액 {formatCartPrice(chargeableAmount)}</>}
         </p>
-        {error && <p className="wallet-top-up__error" id="wallet-top-up-error">{error}</p>}
+        {visibleError && <p className="wallet-top-up__error" id="wallet-top-up-error">{visibleError}</p>}
       </div>
       <fieldset className="wallet-top-up__methods">
         <legend>충전 수단</legend>
-        {(Object.keys(walletTopUpMethods) as WalletTopUpMethod[]).map((option) => (
-          <label key={option}>
-            <input type="radio" name="wallet-method" value={option} checked={method === option} onChange={() => setMethod(option)} />
-            <span><strong>{walletTopUpMethods[option]}</strong><small>{methodDescriptions[option]}</small></span>
-          </label>
-        ))}
+        <label>
+          <input type="radio" name="wallet-method" value="TRANSFER" checked readOnly />
+          <span><strong>계좌이체</strong><small>예치금은 계좌이체로 충전할 수 있습니다.</small></span>
+        </label>
       </fieldset>
-      <button className="my-profile__button my-profile__button--primary" type="submit" disabled={!validAmount || aboveLimit}>
-        {validAmount ? `${formatCartPrice(amount)} 충전하기` : '충전하기'}
+      <button className="my-profile__button my-profile__button--primary" type="submit" disabled={!canCharge}>
+        {submitting
+          ? '결제창을 여는 중입니다'
+          : amount !== null && !error ? `${formatCartPrice(amount)} 충전하기` : '충전하기'}
       </button>
     </form>
   )
